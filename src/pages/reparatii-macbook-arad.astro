@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { IMG } from '../data/images';
+import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
+import CifreMac from '../components/CifreMac.astro';
+import CalculatorMac from '../components/CalculatorMac.astro';
+import { SITE } from '../data/site';
+import { breadcrumb, graf } from '../data/schema';
+const title = "Reparații MacBook Arad | Diagnostic și Retur Gratuit";
+const desc = "MacBook defect în Arad? Îl trimiteți prin curier la atelierul din București, aflați gratuit ce are, iar după reparație returul e plătit de noi. Garanție 6 luni.";
+const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
+const preturi = [
+ ['Diagnosticare', 'GRATUITĂ'],
+ ['Înlocuire ecran', '800 – 3.000 lei', '/inlocuire-display-macbook/'],
+ ['Înlocuire baterie', '350 – 900 lei', '/inlocuire-baterie-macbook/'],
+ ['Înlocuire tastatură', '300 – 700 lei', '/inlocuire-tastatura-macbook/'],
+ ['Reparație placă de bază', 'de la 800 lei', '/reparatii-placa-de-baza-macbook/'],
+ ['Curățare după lichid', '450 – 600 lei', '/macbook-lichid-varsat/'],
+ ['Reparare port USB-C / MagSafe', '250 – 550 lei'],
+ ['Curățare + pastă termică', '150 – 320 lei'],
+];
+const faq = [
+ { q: "Unde repar un MacBook dacă sunt din Arad?", a: "Îl puteți trimite prin curier la atelierul nostru din București, Sector 6. Nu avem sediu în Arad, dar diagnosticarea este gratuită, iar după reparație plătim noi returul." },
+ { q: "Cât costă un ecran nou de MacBook?", a: "Între 800 și 3.000 de lei, cu piesă compatibilă și manoperă. Un MacBook Air M1 costă 1.450 de lei, iar un Air M2 de 13 inch, 1.800 de lei. Restul modelelor sunt în calculatorul de pe pagină." },
+ { q: "Ce garanție am la o reparație trimisă prin curier?", a: "Aceeași ca la atelier: 6 luni, scrisă, pentru piesă și manoperă." },
+ { q: "Repar MacBook-ul sau cumpăr altul?", a: "Regula simplă: dacă reparația trece de jumătate din valoarea aparatului, gândiți-vă de două ori. Sunați-ne cu modelul și facem calculul împreună, înainte să expediați ceva." },
+];
+const schema = graf(
+  { '@type': 'Service', serviceType: 'Reparații MacBook', name: 'Reparații MacBook Arad, prin curier', url: canonical, description: desc,
+    brand: { '@type': 'Brand', name: 'Apple' },
+    areaServed: [{ '@type': 'City', name: 'Arad' }, { '@type': 'AdministrativeArea', name: 'Județul Arad' }],
+    provider: { '@type': 'ElectronicsStore', name: 'Marcus Electronics', telephone: '+40765461357', url: SITE.domeniu + '/' },
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'RON', lowPrice: 150, highPrice: 3000, offerCount: 7, url: SITE.domeniu + '/preturi-macbook/' } },
+  breadcrumb([{ name: 'Reparații MacBook', url: '/reparatii-macbook/' }, { name: 'Arad', url: '/reparatii-macbook-arad/' }]),
+  { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+);
+---
+<Base title={title} description={desc} schemaExtra={schema} image={IMG.ogMacbook}>
+<div class="hero"><div class="wrap">
+  <span class="badge">📦 Arad · prin curier, atelier în București</span>
+  <h1>Reparații MacBook Arad</h1>
+  <p class="lead">Ecran spart, baterie obosită sau laptop care nu mai pornește: îl trimiteți din Arad, noi îl reparăm în atelierul din București și îl primiți înapoi fără să plătiți returul.</p>
+  <div class="pills"><span>🔍 Diagnosticare GRATUITĂ</span><span>📦 Retur gratuit după reparație</span><span>🛡️ Garanție scrisă 6 luni</span></div>
+  <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+  <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+</div></div>
+<CifreMac />
+<div class="wrap">
+<section class="sec">
+  <h2>Aflați prețul pentru modelul dumneavoastră</h2>
+  <CalculatorMac />
+</section>
+<section class="sec">
+  <h2>Merită trimis la 550 de kilometri?</h2>
+  <p>Depinde de defect, și vă spunem sincer la telefon. Când un MacBook nu mai pornește, varianta oferită des este placa nouă, adică un cost aproape cât un laptop second-hand. Noi căutăm <a href="/reparatii-placa-de-baza-macbook/">componenta defectă de pe placă</a> și o înlocuim la microscop, de la 800 de lei. Diferența acoperă de câteva ori drumul coletului.</p>
+  <p>Pentru un MacBook vechi, cu ecranul spart, socoteala poate ieși invers. Verificați prețul în calculatorul de mai sus și comparați-l cu valoarea aparatului. <strong>Atelierul este doar în București</strong>, nu avem sediu sau punct de preluare în Arad.</p>
+</section>
+<section class="sec">
+  <h2>Prețuri reparații MacBook</h2>
+  {preturi.map(([ce, cat, link]) => <div class="price-row"><span>{link ? <a href={link}>{ce}</a> : ce}</span><b>{cat}</b></div>)}
+  <p style="margin-top:12px;font-size:14.5px;color:var(--mut)">Prețurile includ piesa compatibilă și manopera, aceleași ca la atelier. Manopera minimă pentru aparatele primite prin curier este de 200 de lei. Prețul exact pe fiecare cod este în tabelul de <a href="/preturi-macbook/">prețuri MacBook pe model</a>.</p>
+</section>
+<section class="sec">
+  <h2>Cine plătește și când</h2>
+  <ol>
+    <li><strong>Trimiterea spre București</strong> o plătiți dumneavoastră, la curierul ales.</li>
+    <li><strong>Diagnosticarea</strong> este gratuită, orice ați decide.</li>
+    <li><strong>Reparația</strong> începe numai după ce ați acceptat prețul la telefon.</li>
+    <li><strong>Returul în Arad</strong> îl plătim noi, după reparație. Dacă refuzați devizul, returul rămâne la dumneavoastră.</li>
+  </ol>
+  <p>Reparațiile uzuale durează de regulă 24–48 de ore de la primire, iar plăcile de bază, 2–5 zile lucrătoare. Puteți plăti și cu cardul, iar factură primesc și firmele.</p>
+</section>
+<section class="sec">
+  <h2>Localități din județul Arad</h2>
+  <p>Primim colete din municipiul Arad, inclusiv din Micălaca, Aradul Nou, Gai și Grădiște, precum și din Ineu, Lipova, Pecica, Nădlac, Curtici, Chișineu-Criș, Sântana, Pâncota și Sebiș. Dacă locuiți într-un sat, curierul vine de obicei la adresă; întrebați-l când plasați comanda.</p>
+</section>
+<section class="sec">
+  <h2>Pregătiți MacBook-ul în zece minute</h2>
+  <ul class="checks">
+    <li><strong>Copiați datele</strong>, dacă aparatul mai pornește. Reparația nu le șterge în mod normal, dar un colet e tot un colet.</li>
+    <li><strong>Notați codul modelului</strong> de pe capacul de jos și descrieți defectul pe o foaie pusă în cutie, cu numărul de telefon.</li>
+    <li><strong>Fotografiați laptopul</strong> înainte de împachetare, pe toate părțile.</li>
+    <li><strong>Declarați valoarea</strong> la curier, ca transportul să fie asigurat.</li>
+    <li><strong>Nu expediați o baterie umflată.</strong> Dacă trackpadul iese în afară, sunați-ne înainte de orice.</li>
+  </ul>
+</section>
+<section class="sec">
+  <h2>❓ Întrebări frecvente</h2>
+  <Faq items={faq} />
+</section>
+<Cta titlu="🍎 Nu știți dacă merită trimis din Arad?" text="Spuneți-ne codul modelului și defectul. Vă răspundem cinstit, inclusiv când e mai bine să nu reparați." />
+<p style="font-size:14px;color:var(--mut)">Vedeți și: <a href="/reparatii-macbook/">reparații MacBook București</a>, <a href="/reparatii-macbook-oradea/">reparații MacBook Oradea</a>, <a href="/macbook-nu-porneste/">MacBook care nu pornește</a>, <a href="/reparatii-prin-curier/">condițiile pentru curier</a>.</p>
+</div>
+</Base>

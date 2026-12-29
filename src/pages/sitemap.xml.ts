@@ -26,7 +26,7 @@ const statice = ['', 'despre-noi/', 'servicii/', 'preturi/', 'contact/', 'intreb
  'reparatii-soundbar/', 'reparatii-prin-curier/', 'cum-ajungeti-la-atelier/',
  'macbook-nu-porneste/', 'macbook-lichid-varsat/', 'inlocuire-baterie-macbook/',
  'inlocuire-display-macbook/', 'inlocuire-tastatura-macbook/', 'reparatii-placa-de-baza-macbook/', 'cum-alegi-service-macbook/',
- 'preturi-macbook/', 'recuperare-date-macbook/', 'rescriere-efi-macbook/', 'difuzoare-microfon-macbook/', 'flexgate-macbook-pro/',
+ 'preturi-macbook/', 'reparatii-macbook-oradea/', 'reparatii-macbook-arad/', 'recuperare-date-macbook/', 'rescriere-efi-macbook/', 'difuzoare-microfon-macbook/', 'flexgate-macbook-pro/',
 
  'greseli-service-tv/', 'mituri-reparatii-televizoare/', 'din-atelier-sony-kd-55xe8096-emmc/'];
 

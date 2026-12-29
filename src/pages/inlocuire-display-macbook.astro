@@ -4,10 +4,10 @@ import Cta from '../components/Cta.astro';
 import { IMG } from '../data/images';
 import { SITE } from '../data/site';
 const title = 'Înlocuire Ecran MacBook București – Display, Backlight, Flex';
-const desc = 'Ecran spart, dungi, pete sau ecran negru la MacBook? Verificăm întâi backlightul și cablul flex, apoi înlocuim displayul doar dacă e nevoie. 700–2.700 lei.';
+const desc = 'Ecran spart, dungi, pete sau ecran negru la MacBook? Verificăm întâi backlightul și cablul flex, apoi înlocuim displayul doar dacă e nevoie. 800–3.000 lei.';
 const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
 const faq = [
- { q: 'Cât costă înlocuirea displayului la un MacBook?', a: 'Între 700 și 2.700 lei, cu piesă și manoperă. La MacBook Air și la Pro 13″ intervalul este 700–1.600 lei, la MacBook Pro 14″ și 16″ cu Apple Silicon ajunge la 1.200–2.700 lei, pentru că ansamblul de ecran e mai mare și mai scump. Prețul ferm îl aflați după diagnosticare, care este gratuită.' },
+ { q: 'Cât costă înlocuirea displayului la un MacBook?', a: 'Între 800 și 3.000 de lei, cu piesă compatibilă și manoperă. La MacBook Air Intel și M1 costă 800–1.450 lei, la Air M2 și M3 1.800–2.200 lei, la Pro 13″ 1.350–1.550 lei, iar la Pro 14″ și 16″ cu Apple Silicon 2.800–3.000 lei, pentru că ansamblul de ecran e mai mare și mai scump. Prețul ferm îl aflați după diagnosticare, care este gratuită.' },
  { q: 'Se poate schimba doar sticla, fără tot ecranul?', a: 'La MacBook-urile Retina, nu. Sticla, panoul LCD și stratul de iluminare sunt lipite într-un singur ansamblu, iar la modelele recente întreg capacul cu balamale se livrează ca o singură piesă. De aceea un ecran crăpat înseamnă, aproape mereu, ansamblu nou.' },
  { q: 'Ecranul meu are o bandă luminoasă jos și apoi se stinge. E displayul?', a: 'De cele mai multe ori nu. Este defectul cunoscut ca „flexgate”, la MacBook Pro 13″ și 15″ din 2016–2018: cablul care alimentează iluminarea se uzează la deschiderea capacului. Se repară pe cablu sau pe circuitul de iluminare, fără display nou, la un cost mult mai mic.' },
  { q: 'Cât durează înlocuirea?', a: 'Dacă ansamblul pentru modelul dumneavoastră este pe stoc, de regulă 24–48 de ore, inclusiv testul. Dacă trebuie comandat, vă spunem de la început termenul, înainte să lăsați laptopul.' },
@@ -19,7 +19,7 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
    brand: { '@type': 'Brand', name: 'Apple' },
    areaServed: [{ '@type': 'City', name: 'București' }, { '@type': 'AdministrativeArea', name: 'Județul Ilfov' }],
    provider: { '@type': 'ElectronicsStore', name: 'Marcus Electronics', telephone: '+40765461357', url: SITE.domeniu + '/' },
-   offers: { '@type': 'Offer', priceCurrency: 'RON', priceSpecification: { '@type': 'PriceSpecification', minPrice: 700, maxPrice: 2700, priceCurrency: 'RON' }, url: SITE.domeniu + '/preturi/' } },
+   offers: { '@type': 'Offer', priceCurrency: 'RON', priceSpecification: { '@type': 'PriceSpecification', minPrice: 800, maxPrice: 3000, priceCurrency: 'RON' }, url: SITE.domeniu + '/preturi/' } },
  { '@type': 'BreadcrumbList', itemListElement: [
    { '@type': 'ListItem', position: 1, name: 'Acasă', item: SITE.domeniu + '/' },
    { '@type': 'ListItem', position: 2, name: 'Reparații MacBook', item: SITE.domeniu + '/reparatii-macbook/' },
@@ -32,7 +32,7 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
   <span class="badge">🖥️ ECRAN · BACKLIGHT · CABLU FLEX</span>
   <h1>Înlocuire Display MacBook</h1>
   <p class="lead">Un ecran crăpat se vede de la un metru. Un ecran care se stinge, pâlpâie sau are o dungă luminoasă jos nu e neapărat un ecran defect. Verificăm întâi ce a cedat de fapt, și abia apoi vorbim de display nou.</p>
-  <div class="pills"><span>🔍 Diagnosticare GRATUITĂ</span><span>💰 700 – 2.700 lei</span><span>🛡️ Garanție scrisă</span></div>
+  <div class="pills"><span>🔍 Diagnosticare GRATUITĂ</span><span>💰 800 – 3.000 lei</span><span>🛡️ Garanție scrisă</span></div>
   <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
   <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
 </div></div>
@@ -70,10 +70,13 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
 <section class="sec">
   <h2>Cât costă înlocuirea ecranului</h2>
   <div class="price-row"><span>Diagnosticare, indiferent de decizie</span><b>GRATUITĂ</b></div>
-  <div class="price-row"><span>Display MacBook Air (Intel, M1, M2, M3) și Pro 13″</span><b>700 – 1.600 lei</b></div>
-  <div class="price-row"><span>Display MacBook Pro 14″ și 16″ (Apple Silicon)</span><b>1.200 – 2.700 lei</b></div>
+  <div class="price-row"><span>Display MacBook Air Intel și M1</span><b>800 – 1.450 lei</b></div>
+  <div class="price-row"><span>Display MacBook Air M2 și M3 (13″ și 15″)</span><b>1.800 – 2.200 lei</b></div>
+  <div class="price-row"><span>Display MacBook Pro 13″</span><b>1.350 – 1.550 lei</b></div>
+  <div class="price-row"><span>Display MacBook Pro 15″ și 16″ Intel</span><b>1.500 – 2.000 lei</b></div>
+  <div class="price-row"><span>Display MacBook Pro 14″ și 16″ (Apple Silicon)</span><b>2.800 – 3.000 lei</b></div>
   <div class="price-row"><span>Reparație backlight sau cablu flex, fără display nou</span><b>după diagnosticare</b></div>
-  <p style="margin-top:12px;font-size:14.5px;color:var(--mut)">Prețurile includ piesa și manopera. Diferența dintre capetele intervalului o dau diagonala, generația și dacă ansamblul se livrează cu capacul complet. Grila pentru toate reparațiile e pe <a href="/preturi/">pagina de prețuri</a>, iar pentru fiecare model în parte găsiți prețurile pe <a href="/reparatii-macbook/">pagina de reparații MacBook</a>.</p>
+  <p style="margin-top:12px;font-size:14.5px;color:var(--mut)">Prețurile includ piesa și manopera. Diferența dintre capetele intervalului o dau diagonala, generația și dacă ansamblul se livrează cu capacul complet. Grila pentru toate reparațiile e pe <a href="/preturi/">pagina de prețuri</a>, iar pentru fiecare model în parte, în tabelul de <a href="/preturi-macbook/">prețuri MacBook pe model</a>.</p>
 </section>
 
 <section class="sec">

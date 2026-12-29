@@ -11,11 +11,11 @@ const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
 const preturi = [
  ['Diagnosticare', 'GRATUITĂ'],
  ['Curățare + pastă termică', '150 – 320 lei'],
- ['Înlocuire baterie', '300 – 750 lei'],
+ ['Înlocuire baterie', '350 – 900 lei'],
  ['Reparare port USB-C / MagSafe', '250 – 550 lei'],
- ['Înlocuire tastatură Butterfly / Magic', '300 – 800 lei'],
- ['Reparare placă logică (microsoldering)', '650 – 1.800 lei'],
- ['Înlocuire ecran Retina', '700 – 2.700 lei'],
+ ['Înlocuire tastatură Butterfly / Magic', '300 – 700 lei'],
+ ['Reparare placă logică (microsoldering)', 'de la 800 lei'],
+ ['Înlocuire ecran Retina', '800 – 3.000 lei'],
 ];
 const faq = [
  { q: 'Cât costă diagnosticarea unui MacBook?', a: 'Nimic — diagnosticarea este gratuită, indiferent dacă acceptați sau nu reparația. Vă comunicăm defectul exact și prețul ferm înainte de orice intervenție, iar prețul nu se modifică pe parcurs.' },
@@ -25,7 +25,7 @@ const faq = [
  { q: 'Am vărsat lichid pe MacBook. Ce fac?', a: 'Opriți-l imediat, nu-l puneți la încărcat și nu-l porniți „să vedeți dacă merge” — coroziunea avansează cu fiecare oră sub tensiune. Aduceți-l cât mai repede la atelier; cu cât intervenim mai devreme, cu atât șansele de recuperare completă sunt mai mari.' },
  { q: 'Datele mele sunt în siguranță în timpul reparației?', a: 'Da. Nu accesăm fișierele personale, iar la reparațiile de placă facem tot posibilul să păstrăm datele intacte. La modelele Apple Silicon, unde SSD-ul este lipit pe placă, recomandăm un backup înainte de intervenție dacă laptopul mai pornește.' },
  { q: 'Ce garanție primesc?', a: 'Garanție scrisă de 6 luni, care acoperă atât piesa montată, cât și manopera. Dacă defectul reapare în garanție, îl rezolvăm fără costuri suplimentare.' },
- { q: 'Cât costă înlocuirea ecranului la un MacBook?', a: 'Între 700 și 2.700 lei, în funcție de model și de diagonală. Diferența e mare pentru că la modelele recente displayul se livrează ca ansamblu complet, iar la unele probleme (backlight, cablu flex) nu e nevoie de ecran nou deloc — de aceea diagnosticăm întâi și abia apoi dăm prețul.' },
+ { q: 'Cât costă înlocuirea ecranului la un MacBook?', a: 'Între 800 și 3.000 de lei, în funcție de model și de diagonală. Diferența e mare pentru că la modelele recente displayul se livrează ca ansamblu complet, iar la unele probleme (backlight, cablu flex) nu e nevoie de ecran nou deloc — de aceea diagnosticăm întâi și abia apoi dăm prețul.' },
  { q: 'Îmi pierd garanția Apple dacă reparați voi MacBook-ul?', a: 'Dacă laptopul este încă în garanție Apple, vă recomandăm să mergeți întâi la un service autorizat — orice intervenție externă anulează garanția producătorului. Majoritatea clienților noștri vin cu MacBook-uri ieșite din garanție sau cu defecte pe care Apple le rezolvă doar prin înlocuirea plăcii, la prețuri comparabile cu ale unui laptop nou.' },
  { q: 'Folosiți piese originale?', a: 'Folosim piese originale sau echivalente de calitate, în funcție de disponibilitate și de bugetul agreat cu dumneavoastră. Vă spunem clar, înainte de reparație, ce tip de piesă montăm. La reparațiile de placă înlocuim componente electronice noi, de la furnizori consacrați.' },
  { q: 'Merită reparat un MacBook vechi de 6–8 ani?', a: 'De multe ori da, pentru că un MacBook din 2016–2018 reparat corect mai funcționează ani buni, iar reparația costă o fracțiune dintr-un model nou. Vă spunem sincer dacă nu merită: dacă o placă are coroziune extinsă în mai multe zone, vă recomandăm să nu investiți în ea.' },
@@ -151,7 +151,7 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
   </ol>
   <h3>📦 Din afara Bucureștiului: trimiteți prin curier</h3>
   <p>Nu trebuie să fiți din București ca să ajungeți la noi. Primim MacBook-uri prin curier <strong>din orice localitate din România</strong>, iar aparatul trece prin exact aceiași pași ca unul adus personal: despachetare, diagnosticare gratuită, telefon cu defectul și prețul, reparație, test și reambalare. Garanția scrisă de 6 luni este aceeași.</p>
-  <p>Se trimite <strong>aparatul întreg</strong>, nu placa scoasă din el — o placă separată nu poate fi testată sub sarcină. Transportul îl plătiți dumneavoastră, în ambele sensuri, iar pentru aparatele primite prin curier se aplică o manoperă minimă de <strong>200 de lei fără piese</strong>. Termenul obișnuit este de 2–5 zile lucrătoare de la primirea coletului.</p>
+  <p>Se trimite <strong>aparatul întreg</strong>, nu placa scoasă din el — o placă separată nu poate fi testată sub sarcină. Transportul îl plătiți dumneavoastră, în ambele sensuri (la clienții din <a href="/reparatii-macbook-oradea/">Oradea</a> și <a href="/reparatii-macbook-arad/">Arad</a>, returul după reparație e gratuit), iar pentru aparatele primite prin curier se aplică o manoperă minimă de <strong>200 de lei fără piese</strong>. Termenul obișnuit este de 2–5 zile lucrătoare de la primirea coletului.</p>
   <p>Sunați-ne întâi, cu modelul și cu ce face aparatul: facem socoteala împreună la telefon, gratuit, și vă spunem deschis dacă merită expediat. Detaliile complete sunt pe <a href="/reparatii-prin-curier/">reparații prin curier</a>.</p>
 </section>
 <section class="sec">

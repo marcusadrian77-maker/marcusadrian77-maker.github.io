@@ -5,24 +5,24 @@ import { IMG } from '../data/images';
 import { SITE } from '../data/site';
 import { MACURI } from '../data/macbook';
 import type { Mac } from '../data/macbook';
-import { familie, pretPlaca } from '../data/macbook-text';
+import { pret, lei } from '../data/macbook-preturi';
 const title = 'Prețuri Reparații MacBook pe Model | Air și Pro, 2013–2024';
 const desc = 'Tabel de prețuri pentru 22 de modele MacBook Air și Pro: baterie, tastatură, ecran, placă logică. Piesă și manoperă incluse, diagnosticare gratuită.';
 const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
-const baterie = (m: Mac) => m.slug.startsWith('air') ? '300 – 650' : '400 – 750';
-const tastatura = (m: Mac) => m.tast === 'butterfly' ? '350 – 800' : '300 – 700';
-const ecran = (m: Mac) => { const f = familie(m); return f === 'pro-mare' || f === 'pro-silicon' ? '1.200 – 2.700' : '700 – 1.600'; };
-const placa = (m: Mac) => pretPlaca(m).replace(' lei', '');
+const baterie = (m: Mac) => lei(pret(m).baterie);
+const tastatura = (m: Mac) => lei(pret(m).tastatura);
+const ecran = (m: Mac) => lei(pret(m).ecran);
+const placa = (m: Mac) => 'de la ' + lei(pret(m).placa);
 const grupe = [
   { nume: 'MacBook Air', lista: MACURI.filter(m => m.slug.startsWith('air')) },
   { nume: 'MacBook Pro 13"', lista: MACURI.filter(m => m.slug.startsWith('pro-13')) },
   { nume: 'MacBook Pro 14", 15" și 16"', lista: MACURI.filter(m => m.slug.startsWith('pro') && !m.slug.startsWith('pro-13')) },
 ];
 const faq = [
- { q: 'De ce sunt intervale și nu prețuri fixe?', a: 'Pentru că același simptom poate însemna lucrări diferite. O placă logică poate avea o singură componentă arsă sau un circuit întreg atins de lichid. Intervalul vă spune la ce să vă așteptați; prețul ferm îl aflați după diagnosticare, care este gratuită, și înainte de orice intervenție.' },
- { q: 'Prețurile includ piesa?', a: 'Da. Toate intervalele din tabel includ piesa și manopera. Singura excepție sunt aparatele primite prin curier, unde există o manoperă minimă de 200 de lei fără piese, iar transportul îl plătiți dumneavoastră.' },
+ { q: 'Prețurile din tabel sunt finale?', a: 'Sunt prețuri orientative pe model, cu piesă compatibilă și manoperă incluse. La placa logică vedeți prețul de pornire, pentru că un circuit atins de lichid cere mai mult lucru decât o singură componentă defectă. Prețul ferm îl aflați după diagnosticare, care este gratuită, și înainte de orice intervenție.' },
+ { q: 'Prețurile includ piesa?', a: 'Da. Toate prețurile din tabel includ piesa și manopera. Singura excepție sunt aparatele primite prin curier, unde există o manoperă minimă de 200 de lei fără piese, iar transportul îl plătiți dumneavoastră.' },
  { q: 'De ce costă ecranul mai mult la MacBook Pro 14" și 16"?', a: 'Pentru că panoul în sine e mai scump: diagonală mai mare, iar la modelele din 2021 încoace, iluminare mini-LED. La MacBook, ecranul se schimbă ca ansamblu complet, cu tot cu capac, deci prețul piesei dă aproape tot costul.' },
- { q: 'De ce e placa logică mai scumpă la Apple Silicon?', a: 'La modelele cu M1, M2 și M3, procesorul, memoria și stocarea stau pe aceeași placă, foarte dens. Componentele sunt mai mici, schemele mai greu de găsit, iar lucrarea durează mai mult. La modelele Intel, 650–1.200 de lei; la Apple Silicon, 1.000–1.800 de lei.' },
+ { q: 'De ce e placa logică mai scumpă la Apple Silicon?', a: 'La modelele cu M1, M2 și M3, procesorul, memoria și stocarea stau pe aceeași placă, foarte dens. Componentele sunt mai mici, schemele mai greu de găsit, iar lucrarea durează mai mult. La modelele Intel pornim de la 800 de lei; la Apple Silicon, de la 1.000 de lei.' },
  { q: 'Modelul meu nu e în tabel. Îl reparați?', a: 'Foarte probabil, da. Tabelul acoperă modelele pe care le vedem cel mai des. Pentru altele, spuneți-ne codul de pe spatele laptopului (începe cu litera A, urmată de patru cifre) și vă dăm un interval de preț la telefon.' },
  { q: 'Cât costă diagnosticarea dacă nu accept reparația?', a: 'Nimic. Diagnosticarea e gratuită indiferent de ce decideți după aceea.' },
 ];
@@ -31,7 +31,7 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
    brand: { '@type': 'Brand', name: 'Apple' },
    areaServed: [{ '@type': 'City', name: 'București' }, { '@type': 'AdministrativeArea', name: 'Județul Ilfov' }],
    provider: { '@type': 'ElectronicsStore', name: 'Marcus Electronics', telephone: '+40765461357', url: SITE.domeniu + '/' },
-   offers: { '@type': 'AggregateOffer', priceCurrency: 'RON', lowPrice: 150, highPrice: 2700, offerCount: 7 } },
+   offers: { '@type': 'AggregateOffer', priceCurrency: 'RON', lowPrice: 150, highPrice: 3000, offerCount: 7 } },
  { '@type': 'BreadcrumbList', itemListElement: [
    { '@type': 'ListItem', position: 1, name: 'Acasă', item: SITE.domeniu + '/' },
    { '@type': 'ListItem', position: 2, name: 'Reparații MacBook', item: SITE.domeniu + '/reparatii-macbook/' },
@@ -94,8 +94,8 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
 
 <section class="sec">
   <h2>Cum se citește tabelul</h2>
-  <p><strong>Capătul de jos</strong> al fiecărui interval e cazul simplu: piesa se găsește pe stoc, defectul e exact cel așteptat, nu apar surprize la demontare. <strong>Capătul de sus</strong> e cazul în care piesa e mai rară sau lucrarea se complică — o tastatură cu urme de lichid dedesubt, o placă pe care au cedat două circuite, nu unul.</p>
-  <p>Trei lucruri mută prețul în interiorul intervalului:</p>
+  <p><strong>Bateria, tastatura și ecranul</strong> au câte un preț pe model, calculat cu piesă compatibilă, montată și testată. <strong>Placa logică</strong> are preț de pornire: acoperă cazul obișnuit, cu un singur circuit defect. Dacă doriți piesă originală Apple, vă facem ofertă separată.</p>
+  <p>Trei lucruri pot schimba prețul față de tabel:</p>
   <ul class="checks">
     <li><strong>Generația.</strong> Două laptopuri cu același nume pot avea piese complet diferite. De aceea tabelul e pe cod, nu pe denumire comercială.</li>
     <li><strong>Ce s-a întâmplat înainte.</strong> Un aparat deschis deja în altă parte, cu șuruburi lipsă sau conectori forțați, cere mai mult timp.</li>
