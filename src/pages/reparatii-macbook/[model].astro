@@ -9,11 +9,12 @@ import { SITE } from '../../data/site';
 import { breadcrumb, graf } from '../../data/schema';
 import { MACURI } from '../../data/macbook';
 import type { Mac } from '../../data/macbook';
+import { pret } from '../../data/macbook-preturi';
 import {
   familie, titlu, descriere, introducere, cumIdentific,
   despreGeneratie, despreTastatura, despreAlimentare, despreEcran,
   despreRecuperare, despreBaterie, defecteTipice, cazDinAtelier,
-  preturiModel, pretPlaca, intrebari, notaPret, notaProces, introDefecte, despreCurier,
+  preturiModel, intrebari, notaPret, notaProces, introDefecte, despreCurier,
 } from '../../data/macbook-text';
 
 export function getStaticPaths() {
@@ -31,7 +32,7 @@ const defecte = defecteTipice(m);
 const curier = despreCurier(m);
 const fam = familie(m);
 const rude = MACURI.filter(x => x.slug !== m.slug && familie(x) === fam).slice(0, 4);
-const [pMin, pMax] = pretPlaca(m).split('–').map(s => s.replace(/\D/g, ''));
+const pMin = pret(m).placa;
 
 const schema = graf(
   {
@@ -47,7 +48,7 @@ const schema = graf(
       '@type': 'Offer',
       priceCurrency: 'RON',
       url: SITE.domeniu + '/preturi/',
-      priceSpecification: { '@type': 'PriceSpecification', minPrice: pMin, maxPrice: pMax, priceCurrency: 'RON' },
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: pMin, priceCurrency: 'RON' },
     },
   },
   breadcrumb([
