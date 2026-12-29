@@ -89,7 +89,7 @@ export const MAC_SECTOARE: MacSector[] = [
     faq: [
       { q: 'Aveți piesa pentru MacBook-ul meu?', a: 'Sunați cu modelul exact (codul care începe cu „A”, de sub laptop) și verificăm pe loc pentru baterie, ecran, tastatură și port. Pentru reparațiile de placă se face întâi diagnosticarea.' },
       { q: 'Pot trimite MacBook-ul prin curier în loc să vin?', a: 'Da. Transportul îl plătiți dumneavoastră, în ambele sensuri, iar pentru aparatele venite prin curier se aplică o manoperă minimă de 200 de lei, fără piese. Detaliile sunt pe pagina de reparații prin curier.' },
-      { q: 'Cât costă o baterie nouă la MacBook?', a: 'Între 300 și 750 de lei, cu piesă, montaj și calibrare. La MacBook Air, 300–650 de lei; la Pro, 400–750 de lei.' },
+      { q: 'Cât costă o baterie nouă la MacBook?', a: 'Între 350 și 900 de lei, cu piesă, montaj și calibrare. La MacBook Air, 350–850 de lei; la Pro, 500–900 de lei.' },
     ],
   },
   {

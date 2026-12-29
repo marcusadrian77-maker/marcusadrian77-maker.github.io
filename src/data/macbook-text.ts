@@ -3,6 +3,7 @@
 // fiecarui bloc, ca doua modele apropiate sa nu primeasca acelasi text peste tot.
 import { MACURI } from './macbook';
 import type { Mac } from './macbook';
+import { pret, lei } from './macbook-preturi';
 
 const an0 = (m: Mac) => parseInt(m.an.slice(0, 4), 10);
 const INDEX = new Map(MACURI.map((m, i) => [m.slug, i]));
@@ -29,7 +30,7 @@ export function familie(m: Mac): Familie {
 }
 
 export function pretPlaca(m: Mac): string {
-  return m.cpu === 'intel' ? '650 – 1.200 lei' : '1.000 – 1.800 lei';
+  return `de la ${lei(pret(m).placa)} lei`;
 }
 
 /* ---------- title si meta ---------- */
@@ -269,10 +270,10 @@ export function despreBaterie(m: Mac): string {
     `Producătorul dă bateriei circa ${cicluri} de cicluri de încărcare. După ele nu se strică brusc, dar autonomia se reduce an de an.`,
   ]);
   const final = v(m, [
-    'Înlocuirea costă 300 – 750 de lei, cu baterie nouă și calibrare, cu garanție de 6 luni.',
-    'Schimbarea ei se încadrează între 300 și 750 de lei, piesă și manoperă, cu 6 luni garanție.',
-    'O baterie nouă, montată și calibrată, costă 300 – 750 de lei și vine cu garanție de un an.',
-    'Lucrarea costă între 300 și 750 de lei, include calibrarea și are garanție scrisă de 6 luni.',
+    `Înlocuirea costă ${lei(pret(m).baterie)} de lei, cu baterie nouă și calibrare, cu garanție de 6 luni.`,
+    `Schimbarea ei costă ${lei(pret(m).baterie)} de lei, piesă și manoperă, cu 6 luni garanție.`,
+    `O baterie nouă, montată și calibrată, costă ${lei(pret(m).baterie)} de lei și vine cu garanție de 6 luni.`,
+    `Lucrarea costă ${lei(pret(m).baterie)} de lei, include calibrarea și are garanție scrisă de 6 luni.`,
   ]);
   return `${deschidere} ${cap} ${umflare} ${final}`;
 }
@@ -340,14 +341,14 @@ export function cazDinAtelier(m: Mac): string {
 /* ---------- preturi si proces ---------- */
 
 export function preturiModel(m: Mac): [string, string][] {
-  const f = familie(m);
-  const ecran = f === 'pro-mare' || f === 'pro-silicon' ? '1.200 – 2.700 lei' : '700 – 1.600 lei';
-  const tastatura = m.tast === 'butterfly' ? '350 – 800 lei' : '300 – 700 lei';
+  const p = pret(m);
+  const ecran = `${lei(p.ecran)} lei`;
+  const tastatura = `${lei(p.tastatura)} lei`;
   const port = m.alim === 'magsafe3' ? 'Reparare port MagSafe 3 / USB-C' : m.alim === 'magsafe2' ? 'Reparare mufă MagSafe 2' : 'Reparare port USB-C';
   return [
     ['Diagnosticare', 'GRATUITĂ'],
     ['Curățare + pastă termică', '150 – 320 lei'],
-    ['Înlocuire baterie', '300 – 750 lei'],
+    ['Înlocuire baterie', `${lei(p.baterie)} lei`],
     [port, '250 – 550 lei'],
     ['Înlocuire tastatură', tastatura],
     ['Reparație placă logică (microsoldering)', pretPlaca(m)],
@@ -358,9 +359,9 @@ export function preturiModel(m: Mac): [string, string][] {
 export function notaPret(m: Mac): string {
   return v(m, [
     'Prețurile includ piesa, manopera și garanția scrisă. Diagnosticarea rămâne gratuită chiar dacă alegeți să nu reparați.',
-    'În fiecare interval intră piesa, lucrul și garanția. Nu apar costuri suplimentare după ce ați acceptat devizul.',
+    'În fiecare preț intră piesa, lucrul și garanția. Nu apar costuri suplimentare după ce ați acceptat devizul.',
     'Sumele de mai sus acoperă piesa montată, manopera și garanția. Prețul ferm vi-l comunicăm după diagnosticare, care nu costă nimic.',
-    'Intervalele conțin tot: piesă, manoperă, garanție scrisă. Plătiți exact suma pe care ați acceptat-o la telefon sau la atelier.',
+    'Prețurile conțin tot: piesă, manoperă, garanție scrisă. Plătiți exact suma pe care ați acceptat-o la telefon sau la atelier.',
     'Fiecare sumă include componenta, lucrul și garanția. Ce vă spunem la deviz este ce plătiți la ridicare, fără ajustări pe parcurs.',
   ]);
 }
@@ -405,10 +406,10 @@ export function intrebari(m: Mac): { q: string; a: string }[] {
   q.push({
     q: `Cât costă o reparație de placă la ${m.scurt}?`,
     a: v(m, [
-      `Între ${pretPlaca(m)}, în funcție de ce anume a cedat. Lucrăm la nivel de componentă: identificăm circuitul defect la microscop și înlocuim piesa arsă, în loc să comandăm o placă întreagă. Diagnosticarea e gratuită, iar prețul ferm vi-l spunem înainte de a începe.`,
-      `Intervalul este ${pretPlaca(m)} și depinde de circuitul afectat. Nu vindem plăci noi pentru o componentă arsă — o căutăm, o înlocuim la microscop și vă predăm același aparat, cu aceleași date. Prețul exact îl aflați după diagnosticarea gratuită.`,
-      `${pretPlaca(m)}, în funcție de zona defectă. O placă nouă ar costa de câteva ori mai mult, iar la acest model nici nu ar păstra datele. De aceea reparăm punctual, la nivel de componentă.`,
-      `Se încadrează în ${pretPlaca(m)}. Diferența dintre capetele intervalului o dă cât de accesibil este circuitul defect și dacă piesa se găsește imediat. Vă spunem suma exactă după ce punem aparatul pe masă, iar verificarea nu costă nimic.`,
+      `Reparația pornește ${pretPlaca(m)}, în funcție de ce anume a cedat. Lucrăm la nivel de componentă: identificăm circuitul defect la microscop și înlocuim piesa arsă, în loc să comandăm o placă întreagă. Diagnosticarea e gratuită, iar prețul ferm vi-l spunem înainte de a începe.`,
+      `Prețul este ${pretPlaca(m)} și depinde de circuitul afectat. Nu vindem plăci noi pentru o componentă arsă — o căutăm, o înlocuim la microscop și vă predăm același aparat, cu aceleași date. Prețul exact îl aflați după diagnosticarea gratuită.`,
+      `Costă ${pretPlaca(m)}, în funcție de zona defectă. O placă nouă ar costa de câteva ori mai mult, iar la acest model nici nu ar păstra datele. De aceea reparăm punctual, la nivel de componentă.`,
+      `Pornește ${pretPlaca(m)}. Cât urcă de acolo depinde de cât de accesibil este circuitul defect și dacă piesa se găsește imediat. Vă spunem suma exactă după ce punem aparatul pe masă, iar verificarea nu costă nimic.`,
     ]),
   });
   q.push({
