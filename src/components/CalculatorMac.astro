@@ -1,0 +1,42 @@
+---
+// Calculator de pret MacBook: defect + model. Preturile vin din data/macbook-preturi.ts.
+import { MACURI } from '../data/macbook';
+import { pret, lei } from '../data/macbook-preturi';
+const date = Object.fromEntries(MACURI.map(m => { const p = pret(m); return [m.cod, { baterie: lei(p.baterie) + ' lei', tastatura: lei(p.tastatura) + ' lei', ecran: lei(p.ecran) + ' lei', placa: 'de la ' + lei(p.placa) + ' lei', slug: m.slug }]; }));
+const grupe = [
+  { n: 'MacBook Air', l: MACURI.filter(m => m.slug.startsWith('air')) },
+  { n: 'MacBook Pro 13"', l: MACURI.filter(m => m.slug.startsWith('pro-13')) },
+  { n: 'MacBook Pro 14", 15" și 16"', l: MACURI.filter(m => m.slug.startsWith('pro') && !m.slug.startsWith('pro-13')) },
+];
+const stil = 'display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff';
+---
+<div id="calc-mac" data-preturi={JSON.stringify(date)} style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px">
+  <div class="grid g2">
+    <label style="font-weight:600">1. Ce are MacBook-ul?
+      <select id="cm-defect" style={stil}>
+        <option value="ecran">Ecran spart, dungi sau pete</option>
+        <option value="baterie">Bateria nu mai ține sau s-a umflat</option>
+        <option value="tastatura">Taste blocate sau moarte</option>
+        <option value="placa">Nu pornește sau nu se încarcă (placă)</option>
+      </select>
+    </label>
+    <label style="font-weight:600">2. Ce model este?
+      <select id="cm-model" style={stil}>
+        {grupe.map(g => <optgroup label={g.n}>{g.l.map(m => <option value={m.cod} selected={m.cod === 'A2337'}>{m.cod} — {m.nume}, {m.an}</option>)}</optgroup>)}
+      </select>
+    </label>
+  </div>
+  <p aria-live="polite" style="margin:16px 0 0;font-size:18px">Preț orientativ: <strong id="cm-pret" style="color:var(--blue);font-size:24px">{date['A2337'].ecran}</strong> <span style="font-size:14.5px;color:var(--mut)">cu piesă compatibilă și manoperă. <a id="cm-link" href="/reparatii-macbook/air-a2337/">Toate prețurile modelului</a></span></p>
+  <p style="margin:8px 0 0;font-size:14px;color:var(--mut)">Codul modelului (A urmat de patru cifre) este scris pe capacul de jos. Prețul ferm îl aflați după diagnosticarea gratuită.</p>
+</div>
+<script is:inline>
+(function () {
+  var b = document.getElementById('calc-mac'); if (!b) return;
+  var p = JSON.parse(b.dataset.preturi), d = document.getElementById('cm-defect'), m = document.getElementById('cm-model');
+  function arata() {
+    document.getElementById('cm-pret').textContent = p[m.value][d.value];
+    document.getElementById('cm-link').href = '/reparatii-macbook/' + p[m.value].slug + '/';
+  }
+  d.addEventListener('change', arata); m.addEventListener('change', arata); arata();
+})();
+</script>
