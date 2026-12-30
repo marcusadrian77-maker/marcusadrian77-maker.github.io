@@ -156,7 +156,7 @@ export const ORASE_CONSOLE: OrasConsole[] = [
     "faq": [
       {
         "q": "Returul e gratuit și la console, ca la MacBook?",
-        "a": "Nu. Returul gratuit pentru Oradea e valabil doar la MacBook, după reparație. La console și manete plătiți curierul în ambele sensuri."
+        "a": "Nu. Returul gratuit e valabil doar la MacBook, după reparație. La console și manete plătiți curierul în ambele sensuri."
       },
       {
         "q": "Pot trimite PS5-ul cu discul blocat în el?",

@@ -44,7 +44,7 @@ export const MAC_SECTOARE: MacSector[] = [
     masina: 'Pe Ștefan cel Mare sau pe Mihai Bravu spre centru, apoi Splaiul Independenței și Iuliu Maniu. E drumul cel mai lung dinspre est, așa că e bine să evitați orele de vârf.',
     unghiTitlu: 'Merită drumul pentru un MacBook mai vechi?',
     unghi: [
-      'Mulți ne întreabă dacă are rost să traverseze orașul pentru un MacBook din 2015 sau 2017. Răspunsul depinde de ce s-a stricat, nu de an: o baterie umflată, un port de încărcare sau o placă cu o componentă arsă se repară la costuri care au sens chiar și pe un aparat vechi.',
+      'Mulți ne întreabă dacă are rost să traverseze orașul pentru un MacBook din 2015 sau 2017. Răspunsul depinde de ce s-a stricat, nu de an: o baterie umflată, un port de încărcare sau o placă cu o componentă defectă se repară la costuri care au sens chiar și pe un aparat vechi.',
       'Ca să nu faceți drumul degeaba, sunați înainte cu modelul și ce face laptopul. Vă spunem la telefon dacă reparația are sens economic și ce interval de preț să vă așteptați. Diagnosticarea propriu-zisă e gratuită, dar drumul îl faceți dumneavoastră, și preferăm să nu-l faceți pentru un aparat pe care nu merită să-l reparați.',
       'Laptopurile Intel din 2012–2017 sunt și cele pentru care Apple nu mai oferă piese. Pentru ele, reparația pe componentă e de multe ori singura variantă.',
     ],
@@ -69,7 +69,7 @@ export const MAC_SECTOARE: MacSector[] = [
     ],
     faq: [
       { q: 'Am vărsat apă pe MacBook. Pot veni azi?', a: 'Da, sunați înainte și veniți în aceeași zi. Între timp nu-l porniți și nu-l încărcați. Cu cât ajunge mai repede, cu atât sunt mai mari șansele ca placa să se salveze doar prin curățare.' },
-      { q: 'Cât costă curățarea după lichid?', a: 'Între 450 și 600 de lei dacă nu au ars componente; cu înlocuiri de componente, 600–900 de lei. Diagnosticarea este gratuită.' },
+      { q: 'Cât costă curățarea după lichid?', a: 'Pornește de la 500 de lei la modelele Intel și de la 600 de lei la cele cu Apple Silicon. Dacă sunt componente de înlocuit, vă spunem suma înainte. Diagnosticarea este gratuită.' },
       { q: 'Unde cobor din metrou?', a: 'La Gorjului, pe linia M3. De acolo atelierul e la câteva minute pe jos, în Str. Moinești nr. 7, bl. 134A, sc. A, ap. 1.' },
     ],
   },
@@ -88,8 +88,8 @@ export const MAC_SECTOARE: MacSector[] = [
     ],
     faq: [
       { q: 'Aveți piesa pentru MacBook-ul meu?', a: 'Sunați cu modelul exact (codul care începe cu „A”, de sub laptop) și verificăm pe loc pentru baterie, ecran, tastatură și port. Pentru reparațiile de placă se face întâi diagnosticarea.' },
-      { q: 'Pot trimite MacBook-ul prin curier în loc să vin?', a: 'Da. Transportul îl plătiți dumneavoastră, în ambele sensuri, iar pentru aparatele venite prin curier se aplică o manoperă minimă de 200 de lei, fără piese. Detaliile sunt pe pagina de reparații prin curier.' },
-      { q: 'Cât costă o baterie nouă la MacBook?', a: 'Între 350 și 900 de lei, cu piesă, montaj și calibrare. La MacBook Air, 350–850 de lei; la Pro, 500–900 de lei.' },
+      { q: 'Pot trimite MacBook-ul prin curier în loc să vin?', a: 'Da. Plătiți doar trimiterea, iar returul după reparație îl plătim noi. Pentru aparatele venite prin curier se aplică o manoperă minimă de 200 de lei, fără piese. Detaliile sunt pe pagina de reparații prin curier.' },
+      { q: 'Cât costă o baterie nouă la MacBook?', a: 'Între 350 și 900 de lei, cu piesă, montaj și calibrare. La MacBook Air, 350–860 de lei; la Pro, 500–900 de lei.' },
     ],
   },
   {
@@ -102,11 +102,11 @@ export const MAC_SECTOARE: MacSector[] = [
     unghiTitlu: 'Când merită să treceți doar pentru o verificare',
     unghi: [
       'Pentru că drumul e scurt, clienții din Sectorul 5 vin des și pentru lucruri pe care altfel le-ar amâna: un MacBook care se încinge și merge greu, o baterie care ține două ore, un ventilator care a început să se audă. Sunt exact lucrurile pe care e bine să le prindeți devreme.',
-      'Un MacBook care se încinge constant își reduce singur performanța și îmbătrânește bateria mai repede. O curățare cu pastă termică nouă costă 150–320 de lei și se face de regulă în aceeași zi sau a doua zi. O baterie umflată, în schimb, nu trebuie amânată: presează trackpadul și carcasa și poate deforma placa.',
+      'Un MacBook care se încinge constant își reduce singur performanța și îmbătrânește bateria mai repede. O curățare cu pastă termică nouă costă 180–360 de lei și se face de regulă în aceeași zi sau a doua zi. O baterie umflată, în schimb, nu trebuie amânată: presează trackpadul și carcasa și poate deforma placa.',
       'Diagnosticarea e gratuită, deci o verificare nu vă costă decât drumul — iar din Sectorul 5, drumul e scurt.',
     ],
     faq: [
-      { q: 'Cât costă curățarea și pasta termică la MacBook?', a: 'Între 150 și 320 de lei, în funcție de model. De regulă se face în aceeași zi sau a doua zi.' },
+      { q: 'Cât costă curățarea și pasta termică la MacBook?', a: '180 de lei la MacBook Air 2013–2017 și 360 de lei la celelalte modele. De regulă se face în aceeași zi sau a doua zi.' },
       { q: 'Bateria mea s-a umflat. E urgent?', a: 'Da. O baterie umflată presează trackpadul și carcasa și poate deforma placa. Nu mai încărcați laptopul și aduceți-l cât mai repede.' },
       { q: 'Pot veni fără programare?', a: 'Puteți, în programul de luni până vineri, 10:00–19:00, dar e mai bine să sunați înainte, ca să fim siguri că vă așteptăm.' },
     ],
