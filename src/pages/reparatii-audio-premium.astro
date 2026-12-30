@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import ReguliAudio from '../components/ReguliAudio.astro';
+import { IMG } from '../data/images';
+import { SITE } from '../data/site';
+import { breadcrumb, graf, serviciu } from '../data/schema';
+const title = 'Reparații Audio Premium | Bose, Harman Kardon, B&O, Marshall';
+const desc = 'Service pentru audio de lux și profesional: Bose, Harman Kardon, Bang & Olufsen, Marshall, Sonos, McIntosh. Aparate de la 1.000 lei în sus. Diagnostic gratuit.';
+const by2 = ['CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0'];
+const by3 = ['CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0'];
+const sa4 = ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0'];
+const C = 'https://commons.wikimedia.org/wiki/File:';
+const marci = [
+  { n: 'Bose', img: 'audio-bose-lifestyle.webp', w: 900, h: 832, alt: 'Sistem Bose Lifestyle cu modul de bas, boxe cub și telecomandă', a: 'UKPhoenix79', l: by3, s: 'Bose_Lifestyle_11.jpg',
+    m: 'Sisteme Lifestyle și Acoustimass, Wave, SoundTouch, Home Speaker 500, Smart Soundbar 700, 900 și Ultra, sisteme de scenă L1 și S1 Pro.',
+    d: 'La Lifestyle și Acoustimass, amplificatorul stă în modulul de bas. Când tace tot sistemul, de acolo începem, nu de la boxele mici.' },
+  { n: 'Harman Kardon', img: 'audio-harman-kardon-avr.webp', w: 900, h: 409, alt: 'Receiver Harman Kardon AVR 370 pornit, văzut din față', a: 'Pittigrilli', l: sa4, s: 'Harman_Kardon_AVR_370_AV_receiver_(2013)_front_view,_switched-on.jpg',
+    m: 'Receivere AVR, amplificatoare stereo HK, Aura Studio, Onyx Studio, SoundSticks, Citation, soundbar Enchant.',
+    d: 'La receivere cedează mai ales sursa, placa HDMI și etajele finale. La Aura și Onyx, circuitul de alimentare și amplificatorul intern.' },
+  { n: 'Bang & Olufsen', img: 'audio-bang-olufsen-beolab.webp', w: 900, h: 600, alt: 'Sistem Bang & Olufsen: televizor BeoVision și boxe BeoLab 14 roșii', a: 'Maurizio Pesce', l: by2, s: 'Bang_%26_Olufsen_BeoVision_tv_and_BeoLab14_speakers_(14865163179).jpg',
+    m: 'Boxe active BeoLab, sisteme BeoSound și BeoCenter, Beoplay A9, receivere Beomaster.',
+    d: 'BeoLab are amplificatorul în boxă, deci fiecare incintă se poate defecta separat. Aduceți și boxa care merge: comparația scurtează diagnosticarea.' },
+  { n: 'Bowers & Wilkins', img: 'audio-bowers-wilkins-zeppelin.webp', w: 900, h: 675, alt: 'Boxă Bowers & Wilkins Zeppelin neagră pe o comodă roșie', a: 'ON Magazine', l: by2, s: 'Bowers_%26_Wilkins_Zeppelin_on_red_furniture.jpg',
+    m: 'Zeppelin, Formation, Panorama, subwoofere active ASW și DB, boxe pasive din seriile 600, 700 și 800.',
+    d: 'La boxele pasive verificăm filtrul și difuzoarele. Un difuzor defect se înlocuiește cu piesa potrivită modelului, dacă se găsește.' },
+  { n: 'Devialet', img: 'audio-devialet-phantom.webp', w: 900, h: 505, alt: 'Boxă Devialet Phantom albă, vedere din lateral', a: 'c-g.', l: by2, s: 'Devialet_Phantom_side_view_(2015-04-16_14.50.41_by_c-g.).jpg',
+    m: 'Phantom, în toate variantele, Dione, amplificatoare Expert.',
+    d: 'Construcție foarte compactă, cu puteri mari și piese proprii. Sunați întâi: vă spunem deschis dacă putem lucra pe modelul dumneavoastră.' },
+  { n: 'Marshall', img: 'audio-marshall-boxe.webp', w: 900, h: 506, alt: 'Trei boxe Marshall expuse într-o cameră fonoabsorbantă', a: 'Matti Blume', l: sa4, s: 'Marshall,_IFA_2018,_Berlin_(P1070105).jpg',
+    m: 'Stanmore, Woburn, Tufton și amplificatoarele de chitară.',
+    d: 'Potențiometrele care pârâie, sursa și etajul final sunt defectele obișnuite. Modelele mici, ca Emberton sau Willen, nu le reparăm.' },
+  { n: 'Sonos', img: 'audio-sonos-play5.webp', w: 572, h: 900, alt: 'Boxă Sonos Play:5 neagră așezată vertical', a: 'Pittigrilli', l: sa4, s: 'Sonos_PLAY5_Wireless_speaker.jpeg',
+    m: 'Play:5, Five, Arc, Playbar, Beam, Sub, Amp și Connect:Amp.',
+    d: 'Dacă boxa nu apare în aplicație, încercați întâi un cablu de rețea. Dacă nici LED-ul nu se aprinde, problema e la sursa internă.' },
+  { n: 'McIntosh', img: 'audio-mcintosh-mc275.webp', w: 900, h: 714, alt: 'Lămpi aprinse pe un amplificator McIntosh MC275', a: 'Sebastian Nizan', l: sa4, s: 'Glowing_vacuum_tubes_of_tube_audio_amplifier_Mcintosh_MC275_(cropped).jpg',
+    m: 'Amplificatoare de putere, preamplificatoare și integrate McIntosh, plus alte nume HiFi: Marantz, Denon, NAD, Cambridge Audio.',
+    d: 'La amplificatoarele pe lămpi sunt tensiuni periculoase și după oprire. Nu le deschideți acasă. Sunați cu modelul înainte să le aduceți.' },
+  { n: 'JBL', img: 'audio-jbl-partybox-710.webp', w: 632, h: 900, alt: 'Boxă JBL PartyBox 710 cu lumini portocalii', a: 'TaurusEmerald', l: sa4, s: 'JBL_PartyBox_710.jpg',
+    m: 'PartyBox 310, 710 și mai mari, Boombox, EON, PRX, monitoare de studio.',
+    d: 'Aparate care muncesc la volum mare, ore întregi. Pentru ele avem o pagină separată: <a href="/reparatii-boxe-jbl/">reparații boxe JBL</a>.' },
+];
+const faq = [
+  { q: 'De ce doar aparate de la 1.000 de lei în sus?', a: 'Pentru că manopera pornește de la 300 de lei, plus piese. La un aparat mai ieftin, reparația s-ar apropia de prețul unuia nou. Contează valoarea lui de azi, nu cât a costat când l-ați cumpărat.' },
+  { q: 'Sunteți service autorizat Bose sau Harman Kardon?', a: 'Nu. Suntem un service independent, fără legătură cu producătorii de pe această pagină. Dacă aparatul e în garanție, mergeți întâi la vânzător sau la service-ul autorizat.' },
+  { q: 'Se găsesc piese pentru modele vechi sau rare?', a: 'Componentele electronice, ca tranzistoarele, condensatoarele și releele, de cele mai multe ori da. Piesele proprii ale mărcii, ca plăcile digitale sau difuzoarele speciale, nu întotdeauna. Vă spunem înainte să lucrăm.' },
+  { q: 'Reparați sistemul Bose, B&O sau Harman Kardon din mașină?', a: 'Nu. Audio auto nu reparăm deloc, indiferent de marcă.' },
+  { q: 'Pot trimite aparatul prin curier?', a: 'Da, dacă se poate ambala în siguranță. Transportul îl plătiți dumneavoastră, în ambele sensuri. La aparatele grele sau fragile e mai bine să le aduceți personal.' },
+];
+const schemaSEO = graf(
+  serviciu({ nume: 'Reparații audio premium și profesional', tip: 'Reparații echipamente audio', url: '/reparatii-audio-premium/', desc }),
+  breadcrumb([{ name: 'Servicii', url: '/servicii/' }, { name: 'Reparații Boxe Active', url: '/reparatii-boxe-active/' }, { name: 'Audio Premium', url: '/reparatii-audio-premium/' }]),
+  { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+);
+---
+<Base title={title} description={desc} image={IMG.ogBoxe} schemaExtra={schemaSEO}>
+<div class="hero"><div class="wrap">
+  <span class="badge">🔊 AUDIO DE LUX ȘI PROFESIONAL</span>
+  <h1>Reparații audio premium: Bose, Harman Kardon, Bang & Olufsen</h1>
+  <p class="lead">Un sistem bun nu se aruncă pentru un condensator. Reparăm la nivel de componentă aparatura audio de lux și profesională, cu valoare de la 1.000 de lei în sus.</p>
+  <div class="pills"><span>🔍 Diagnostic gratuit</span><span>💰 Manoperă de la 300 lei + piese</span><span>🛡️ Garanție scrisă</span></div>
+  <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+  <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+</div></div>
+<div class="wrap">
+<section class="sec">
+  <h2>Mărcile pe care lucrăm</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+    {marci.map(x => <div class="card">
+      <figure style="margin:0 0 12px"><img src={'/img/' + x.img} alt={x.alt} width={x.w} height={x.h} loading="lazy" decoding="async" style="width:100%;height:210px;object-fit:cover;border-radius:10px;display:block" />
+      <figcaption style="font-size:11.5px;color:var(--mut);margin-top:5px">Imagine ilustrativă, decupată. Foto: <a href={C + x.s} rel="noopener">{x.a}</a>, <a href={x.l[1]} rel="noopener">{x.l[0]}</a></figcaption></figure>
+      <h3>{x.n}</h3>
+      <p><strong>{x.m}</strong></p>
+      <p set:html={x.d} />
+    </div>)}
+  </div>
+  <p style="margin-top:14px">Aveți altă marcă de același nivel, ca Naim, KEF, Focal, Genelec sau Yamaha? Trimiteți-ne pe WhatsApp o poză cu eticheta. Mărcile aparțin proprietarilor lor; noi suntem un service independent.</p>
+</section>
+<ReguliAudio aparat="audio premium" />
+<section class="sec">
+  <h2>Cum lucrăm la un aparat scump</h2>
+  <ol>
+    <li><strong>Vorbim întâi.</strong> Ne spuneți modelul și ce face. Aflați pe loc dacă merită adus.</li>
+    <li><strong>Notăm starea lui.</strong> Fotografiați-l și dumneavoastră înainte, mai ales finisajele, lemnul și grilele.</li>
+    <li><strong>Măsurăm pe etaje:</strong> sursă, preamplificare, etaj final, difuzoare. Nu schimbăm piese pe ghicite.</li>
+    <li><strong>Primiți devizul,</strong> cu manopera și piesele trecute separat. Fără acordul dumneavoastră nu începem.</li>
+    <li><strong>Îl testăm sub sarcină,</strong> apoi îl predăm cu garanție scrisă.</li>
+  </ol>
+</section>
+<section class="sec">
+  <h2>Ce să nu faceți până ajunge la noi</h2>
+  <ul class="checks">
+    <li><strong>Nu dați volumul mai tare</strong> când sunetul e distorsionat. Un etaj final defect poate distruge și difuzoarele, adică exact piesa cea mai scumpă.</li>
+    <li><strong>Nu schimbați siguranța cu una mai mare.</strong> Dacă a căzut a doua oară, cauza e în altă parte.</li>
+    <li><strong>Nu îl lăsați în priză</strong> dacă miroase a plastic încins sau bâzâie cu volumul la zero.</li>
+    <li><strong>Aduceți și telecomanda, sursa externă și cablurile speciale.</strong> Fără ele, unele sisteme nici nu pornesc.</li>
+  </ul>
+</section>
+<section class="sec">
+  <h2>Echipament de scenă și de studio</h2>
+  <p>Pentru boxe PA și monitoare de studio, cu liste de modele pe fiecare marcă, vedeți <a href="/reparatii-boxe-active/">reparații boxe active</a>. Pentru receivere, HiFi și stații de putere, <a href="/reparatii-boxe-active-amplificatoare/">reparații amplificatoare</a>. Avem pagini separate și pentru <a href="/reparatii-subwoofer/">subwoofere</a> și <a href="/reparatii-soundbar/">soundbar-uri</a>.</p>
+  <p>Atelierul e în Str. Moinești nr. 7, bl. 134A, sc. A, ap. 1, Militari, Sector 6 (<a href="/cum-ajungeti-la-atelier/">cum ajungeți</a>). Din țară puteți trimite aparatul <a href="/reparatii-prin-curier/">prin curier</a>.</p>
+</section>
+<section class="sec">
+  <h2>❓ Întrebări frecvente</h2>
+  <Faq items={faq} />
+</section>
+<Cta titlu="🔊 Aveți un sistem audio bun care nu mai merge?" text="Spuneți-ne marca și modelul. Aflați gratuit dacă merită reparat." />
+</div>
+</Base>
