@@ -1,7 +1,7 @@
 ---
 // Regula pentru audio (30 dec 2026): reparăm doar ce merită, manopera minimă 300 lei + piese, fără boxe mici.
 export interface Props { aparat?: string; }
-const { aparat = 'boxe active, stații și amplificatoare' } = Astro.props;
+const { aparat = 'boxe active, stații de sonorizare și amplificatoare' } = Astro.props;
 ---
 <section class="sec">
   <h2>💰 Cât costă și ce merită reparat</h2>
@@ -9,5 +9,5 @@ const { aparat = 'boxe active, stații și amplificatoare' } = Astro.props;
   <div class="price-row"><span>Manoperă la {aparat}</span><b>de la 300 lei</b></div>
   <div class="price-row"><span>Piese (tranzistoare, sursă, difuzor etc.)</span><b>separat, după deviz</b></div>
   <p style="margin-top:12px">Reparăm ce merită. Dacă <strong>300 de lei manoperă plus piesele</strong> se apropie de prețul unui aparat echivalent, vă spunem asta la telefon sau după diagnosticare și nu începem lucrarea. Prețul final îl acceptați înainte.</p>
-  <div class="note-red"><strong>Nu reparăm boxe mici:</strong> boxe Bluetooth de mână (JBL Go, Clip, Flip, Charge și similare), boxe de calculator, boxe ieftine fără marcă. Reparația ar costa cât una nouă.</div>
+  <div class="note-red"><strong>Nu reparăm boxe mici:</strong> boxe Bluetooth de mână (JBL Go, Clip, Flip, Charge și similare), boxe de calculator, boxe ieftine fără marcă. Reparația ar costa cât una nouă. <strong>Nu reparăm nici audio auto</strong>: stații, amplificatoare, subwoofere sau casetofoane de mașină.</div>
 </section>
