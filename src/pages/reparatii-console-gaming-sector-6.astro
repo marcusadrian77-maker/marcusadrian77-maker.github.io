@@ -8,7 +8,7 @@ import { SITE } from '../data/site';
 const faq = [
  { q: 'Din ce zone ale Sectorului 6 ajung clienții la voi?', a: 'Primim console din tot Sectorul 6 — Militari, Drumul Taberei, Crângași, Giulești, Ghencea, Lujerului, Politehnica, Grozăvești și Regie. Atelierul este în Str. Moinești nr. 7, bl. 134A, sc. A, ap. 1, la câteva minute de Piața Gorjului și de bulevardul Iuliu Maniu, deci din oricare dintre zonele astea ajungeți în 10–20 de minute. Nu este nevoie de programare, dar un telefon înainte ne lasă să verificăm stocul de piese.' },
  { q: 'Reparați consola fără să pierd datele de joc?', a: 'Da, marea majoritate a reparațiilor hardware nu afectează datele salvate pe consolă. Dacă există riscuri, te informăm în avans și îți recomandăm să faci un backup în cloud (PlayStation Plus / Xbox Game Pass) înainte de service.' },
- { q: 'Cât durează repararea unei console?', a: 'Reparațiile simple (curățare, port HDMI, drift controller) se finalizează în 1–2 zile lucrătoare. Reparațiile complexe la nivel de placă de bază pot dura 3–5 zile. Vei fi anunțat imediat ce consola este gata.' },
+ { q: 'Cât durează repararea unei console?', a: 'Mufa HDMI la PS5 și reparația controllerului durează 2–3 ore, în funcție de disponibilitate. Curățarea și celelalte reparații simple se finalizează în 1–2 zile lucrătoare. Reparațiile complexe la nivel de placă de bază pot dura 3–5 zile. Vei fi anunțat imediat ce consola este gata.' },
 ];
 const schemaFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const preturi = [['Diagnosticare','GRATUITĂ'],['Înlocuire port HDMI PS5 / Xbox Series','350–400 lei'],['Curățare ventilator + pastă termică consolă','100–200 lei'],['Reparare placă de bază consolă','de la 200 lei'],['Înlocuire joystick / reparare drift','150 lei'],['Înlocuire display Nintendo Switch','300–500 lei']];
@@ -40,7 +40,7 @@ const schemaSEO = graf(serviciu({ nume: 'Reparații console gaming Sector 6', ti
 <section class="sec">
   <h2>🔧 Defecțiuni Frecvente</h2>
   <h3><a href="/reparatii-ps5-bucuresti/">Reparații PS5 București</a></h3>
-  <ul class="checks"><li><strong>PS5 nu pornește / BLOD</strong> — reparare circuit alimentare, APU</li><li><strong>Port HDMI PS5 defect</strong> — înlocuire conector HDMI</li><li><strong>Supraîncălzire PS5</strong> — curățare ventilator, înlocuire pastă termică</li><li><strong>Cititor disc PS5 defect</strong> — nu citește discuri, zgomot mecanic</li><li><strong>Drift controller DualSense</strong> — înlocuire joystick analogic</li></ul>
+  <ul class="checks"><li><strong>PS5 nu pornește / BLOD</strong> — reparare circuit alimentare, APU</li><li><strong><a href="/reparatie-mufa-hdmi-ps5/">Mufă HDMI PS5 defectă</a></strong> — înlocuire în 2–3 ore</li><li><strong>Supraîncălzire PS5</strong> — curățare ventilator, înlocuire pastă termică</li><li><strong>Cititor disc PS5 defect</strong> — nu citește discuri, zgomot mecanic</li><li><strong><a href="/joystick-tmr-ps5/">Drift controller DualSense</a></strong> — joystick-uri TMR, în 2–3 ore</li></ul>
   <p style="font-size:14.5px;color:var(--mut)">Lista de mai sus e scurtă intenționat. Toate defecțiunile de PlayStation 5, cu explicații și prețuri pe fiecare, sunt pe pagina de <a href="/reparatii-ps5-bucuresti/">reparații PS5 București</a> — inclusiv lichidul metalic, reasocierea cititorului de disc și codurile de eroare. Pagina asta e despre atelierul din Sectorul 6.</p>
   <h3>Xbox Series X/S</h3>
   <ul class="checks"><li><strong>Xbox nu pornește</strong> — diagnosticare alimentare, placă de bază</li><li><strong>Port HDMI Xbox defect</strong> — reparare sau înlocuire conector</li><li><strong>Supraîncălzire / oprire automată</strong> — curățare sistem răcire</li><li><strong>Drift controller Xbox</strong> — înlocuire potentiometru joystick</li></ul>
@@ -70,7 +70,7 @@ const schemaSEO = graf(serviciu({ nume: 'Reparații console gaming Sector 6', ti
 
 <section class="sec">
   <h2>⏱️ Cât durează și cum decurge</h2>
-  <p>Intervențiile uzuale — curățare cu pastă termică, drift de controller, port de încărcare — se fac în 24–48 de ore. Reparațiile de port HDMI durează 1–2 zile, iar cele pe placa principală, între 3 și 5 zile lucrătoare, în funcție de piesele necesare.</p>
+  <p>Mufa HDMI la PS5 și driftul de controller se rezolvă în 2–3 ore, în funcție de disponibilitate. Curățarea cu pastă termică se face în 24–48 de ore, mufa HDMI la celelalte console în 1–2 zile, iar reparațiile pe placa principală, între 3 și 5 zile lucrătoare, în funcție de piesele necesare.</p>
   <p>Procesul e simplu: ne sunați sau ne scrieți pe WhatsApp cu modelul consolei și ce face, aduceți consola la atelier, o diagnosticăm gratuit și vă spunem exact cât costă. Reparăm doar după acordul dumneavoastră, la prețul comunicat. Dacă nu vă convine, luați consola înapoi fără să plătiți nimic.</p>
 </section>
 

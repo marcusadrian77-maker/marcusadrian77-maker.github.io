@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { IMG } from '../data/images';
+import { SITE } from '../data/site';
+import { breadcrumb, graf, serviciu } from '../data/schema';
+const title = "Joystick TMR PS5 DualSense | Montaj 150 lei, în 2–3 ore";
+const desc = "Montăm joystick-uri TMR pe controllerul PS5 DualSense: 150 lei ambele, în 2–3 ore. Senzori magnetici, fără uzură prin contact. Factură și garanție 6 luni.";
+const faq = [
+ { q: "Cât durează montarea joystick-urilor TMR?", a: "2–3 ore pentru ambele stick-uri, cu tot cu calibrare și test, în funcție de disponibilitate. Sunați înainte să veniți." },
+ { q: "Cât costă joystick-uri TMR la PS5?", a: "150 de lei pe controller, cu ambele module, montaj și calibrare incluse. Primiți factură și garanție 6 luni." },
+ { q: "Joystick-ul TMR poate face drift?", a: "Nu prin uzura contactului, pentru că senzorul nu atinge nimic. O decalibrare sau o lovitură puternică pot muta totuși centrul, iar asta se corectează prin calibrare, nu prin schimbarea piesei." },
+ { q: "Rămân triggerele adaptive și vibrațiile?", a: "Da. Schimbăm doar joystick-urile. Triggerele adaptive, vibrațiile, touchpadul și microfonul funcționează ca înainte." },
+ { q: "Montați TMR și pe DualSense Edge?", a: "Edge are module detașabile și cere altă procedură. Sunați-ne cu modelul și vă spunem dacă se poate și cât costă." },
+];
+const schemaSEO = graf(
+  serviciu({ nume: "Montaj joystick TMR pe DualSense", tip: "Upgrade joystick controller PS5", url: '/joystick-tmr-ps5/', desc }),
+  breadcrumb([{ name: 'Reparații Console', url: '/reparatii-console-gaming-sector-6/' }, { name: 'Reparații PS5', url: '/reparatii-ps5-bucuresti/' }, { name: "Joystick TMR DualSense", url: '/joystick-tmr-ps5/' }]),
+  { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+);
+---
+<Base title={title} description={desc} schemaExtra={schemaSEO} image={IMG.ogConsola}>
+<div class="hero"><div class="wrap">
+  <span class="badge">🕹️ DUALSENSE · JOYSTICK MAGNETIC TMR</span>
+  <h1>Reparații controller PS5 cu joystick TMR</h1>
+  <p class="lead">Dacă tot deschidem controllerul pentru drift, punem senzori care nu se mai tocesc. Montăm ambele joystick-uri TMR pe DualSense în 2–3 ore, cu 150 de lei.</p>
+  <div class="pills"><span>⏱️ 2–3 ore, în funcție de disponibilitate</span><span>💰 150 lei, ambele stick-uri</span><span>🎯 Calibrare inclusă</span><span>🛡️ Factură și garanție 6 luni</span></div>
+  <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+  <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+</div></div>
+<div class="wrap">
+<section class="sec">
+  <h2>De ce apare drift-ul la DualSense</h2>
+  <p>În joystick-ul original, poziția se citește printr-un contact care alunecă pe o pistă de carbon. La fiecare mișcare, pista se tocește puțin. După sute de ore de joc, senzorul trimite mișcare și când degetul nu e pe stick: camera se rotește singură, personajul pleacă din loc, cursorul alunecă în meniu.</p>
+  <p>Curățarea cu spray ajută uneori câteva săptămâni, pentru că scoate praful, dar nu pune la loc pista uzată. De aceea drift-ul revine.</p>
+</section>
+
+<section class="sec">
+  <h2>Ce înseamnă TMR și cu ce diferă de Hall Effect</h2>
+  <p>Ambele citesc poziția cu un magnet, fără ca piesele să se atingă. Fără frecare pe senzor, dispare cauza principală a drift-ului. Diferența e în felul în care măsoară:</p>
+  <div class="tbl-wrap"><table class="tb"><thead><tr><th></th><th>Original</th><th>Hall Effect</th><th>TMR</th></tr></thead><tbody>
+    <tr><td><strong>Citire</strong></td><td>prin contact</td><td>magnetică</td><td>magnetică</td></tr>
+    <tr><td><strong>Uzura senzorului</strong></td><td>da, în timp</td><td>nu, fără contact</td><td>nu, fără contact</td></tr>
+    <tr><td><strong>Consum</strong></td><td>mic</td><td>mai mare</td><td>mic</td></tr>
+    <tr><td><strong>Mișcări fine</strong></td><td>bune, cât e nou</td><td>bune</td><td>foarte bune</td></tr>
+  </tbody></table></div>
+  <p>Noi montăm <strong>TMR</strong>. Consumă mai puțin decât Hall Effect, lucru care contează la un controller cu baterie, și dă un semnal mai stabil la mișcări mici, când țintiți.</p>
+</section>
+
+<section class="sec">
+  <h2>Ce facem în cele 2–3 ore</h2>
+  <ol>
+    <li><strong>Testăm controllerul</strong>: ambele stick-uri, butoanele, triggerele, încărcarea. Așa aflați dacă mai e ceva defect, nu doar drift-ul.</li>
+    <li><strong>Deschidem DualSense-ul</strong> și scoatem placa. Joystick-urile sunt lipite în multe puncte, nu prinse în mufă.</li>
+    <li><strong>Dezlipim modulele vechi</strong> fără să forțăm traseele plăcii. Aici se strică ușor un controller desfăcut acasă.</li>
+    <li><strong>Lipim ambele module TMR</strong> și curățăm zona.</li>
+    <li><strong>Calibrăm centrul și cursa</strong> fiecărui stick. Fără calibrare, și un joystick nou poate părea că are drift.</li>
+    <li><strong>Verificăm în joc</strong>, apoi vi-l predăm cu factură și garanție.</li>
+  </ol>
+  <p>Cele 2–3 ore se numără din momentul în care începem. Un telefon înainte vă scutește de așteptare.</p>
+</section>
+
+<section class="sec">
+  <h2>Prețuri</h2>
+  <div class="price-row"><span>Verificarea controllerului</span><b>GRATUITĂ</b></div>
+  <div class="price-row"><span>Joystick-uri TMR la DualSense, ambele, cu montaj și calibrare</span><b>150 lei</b></div>
+  <div class="price-row"><span>Butoane sau membrane</span><b>30 – 80 lei</b></div>
+  <p style="margin-top:12px">Reparația simplă de drift costă tot 150 de lei, deci pentru DualSense varianta TMR e alegerea firească. Un controller nou costă 250–350 de lei și vine tot cu joystick clasic. Pentru DualShock 4, Xbox, baterie sau port de încărcare, vedeți <a href="/reparatii-controllere-ps4-ps5-xbox/">reparații controllere PS5, PS4 și Xbox</a>.</p>
+</section>
+
+<section class="sec">
+  <h2>Pentru cine merită</h2>
+  <ul class="checks">
+    <li><strong>Jucați des</strong> shootere, fotbal sau curse, unde un stick imprecis se simte imediat.</li>
+    <li><strong>Ați mai reparat o dată drift-ul</strong> cu un modul obișnuit și a revenit.</li>
+    <li><strong>Controllerul e în stare bună</strong>, cu bateria și carcasa în regulă.</li>
+    <li><strong>Aveți o ediție specială</strong> pe care nu o puteți înlocui ușor.</li>
+  </ul>
+  <p>Nu merită dacă DualSense-ul a fost udat și are mai multe defecte pe placă. Vă spunem asta la verificare, gratuit.</p>
+  <h3>Verificați singur dacă aveți drift</h3>
+  <p>Pe PS5, intrați într-un joc și lăsați controllerul pe masă, fără să-l atingeți. Dacă imaginea se mișcă, aveți drift. Încercați întâi o resetare: cu consola oprită, apăsați 5 secunde, cu o agrafă, butonul mic din spatele controllerului, apoi reconectați-l prin cablu. Dacă mișcarea rămâne, senzorul e uzat.</p>
+</section>
+
+<section class="sec">
+  <h2>📦 Trimiteți controllerul din orice localitate</h2>
+  <p>Un DualSense încape într-un plic cu bule sau într-o cutie mică. Prețul rămâne 150 de lei și prin curier, iar transportul îl plătiți dumneavoastră, dus și întors. Puneți în pachet numărul de telefon și sunați-ne înainte. Detalii la <a href="/reparatii-prin-curier/">reparații prin curier</a>.</p>
+</section>
+<section class="sec">
+  <h2>❓ Întrebări frecvente</h2>
+  <Faq items={faq} />
+</section>
+<Cta titlu="🕹️ Controllerul merge singur?" text="Joystick TMR montat în 2–3 ore, 150 de lei, cu garanție. Sunați și vă spunem când avem loc." />
+<p style="font-size:14px;color:var(--mut)">Vedeți și: <a href="/reparatii-ps5-bucuresti/">reparații PS5 București</a>, <a href="/reparatie-mufa-hdmi-ps5/">reparație mufă HDMI PS5</a>, <a href="/mentenanta-console-ps4-ps5-xbox/">mentenanță PS5</a>, <a href="/ps5-nu-porneste/">PS5 nu pornește</a>.</p>
+</div>
+</Base>

@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { IMG } from '../data/images';
+import { SITE } from '../data/site';
+import { breadcrumb, graf, serviciu } from '../data/schema';
+const title = "Reparație Mufă HDMI PS5 București | 350–400 lei, 2–3 ore";
+const desc = "PS5 fără imagine pe televizor? Înlocuim mufa HDMI în 2–3 ore, la microscop, cu 350–400 lei. Curățarea consolei e inclusă. Garanție 6 luni, diagnostic gratuit.";
+const faq = [
+ { q: "Cât durează înlocuirea mufei HDMI la PS5?", a: "2–3 ore din momentul în care începem lucrul, în funcție de disponibilitate. Sunați înainte și vă spunem când vă putem primi. Dacă sunt trasee rupte pe placă, durează mai mult și vă anunțăm." },
+ { q: "Cât costă reparația mufei HDMI la PS5?", a: "Între 350 și 400 de lei, cu mufa nouă, manopera și curățarea completă a consolei incluse. Diagnosticarea este gratuită." },
+ { q: "Pierd jocurile și salvările?", a: "Nu. Datele sunt pe SSD-ul intern, iar la schimbarea mufei nu umblăm la el." },
+ { q: "Pot folosi consola fără HDMI până o repar?", a: "Dacă imaginea încă apare din când în când, mai bine nu. O mufă cu pini îndoiți poate face scurtcircuit. Mutați salvările în cloud, dacă aveți PlayStation Plus, și opriți consola." },
+ { q: "Ce garanție primesc?", a: "6 luni, în scris, pentru mufă și manoperă, la fel ca la orice reparație de consolă făcută în atelier." },
+];
+const schemaSEO = graf(
+  serviciu({ nume: "Reparație mufă HDMI PS5", tip: "Reparație port HDMI PlayStation 5", url: '/reparatie-mufa-hdmi-ps5/', desc }),
+  breadcrumb([{ name: 'Reparații Console', url: '/reparatii-console-gaming-sector-6/' }, { name: 'Reparații PS5', url: '/reparatii-ps5-bucuresti/' }, { name: "Mufă HDMI PS5", url: '/reparatie-mufa-hdmi-ps5/' }]),
+  { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+);
+---
+<Base title={title} description={desc} schemaExtra={schemaSEO} image={IMG.ogConsola}>
+<div class="hero"><div class="wrap">
+  <span class="badge">🔌 MUFĂ HDMI · PS5, SLIM ȘI PRO</span>
+  <h1>Reparație mufă HDMI PS5</h1>
+  <p class="lead">Consola pornește, ledul e alb, dar televizorul spune „fără semnal”. De cele mai multe ori e mufa HDMI, iar înlocuirea ei durează 2–3 ore în atelierul nostru din Militari.</p>
+  <div class="pills"><span>⏱️ 2–3 ore, în funcție de disponibilitate</span><span>💰 350 – 400 lei</span><span>🧼 Curățare inclusă</span><span>🛡️ Garanție 6 luni</span></div>
+  <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+  <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+</div></div>
+<div class="wrap">
+<section class="sec">
+  <h2>Cum vă dați seama că e mufa HDMI</h2>
+  <p>PS5 pornește normal: se aude bipul, ventilatorul merge, ledul rămâne alb. Doar imaginea lipsește. Semnele care arată spre mufă:</p>
+  <ul class="checks">
+    <li><strong>Imaginea apare și dispare</strong> când mișcați cablul sau consola.</li>
+    <li><strong>Cablul stă strâmb</strong>, joacă în mufă sau nu mai intră până la capăt.</li>
+    <li><strong>Se văd pini îndoiți</strong> sau lipsă, dacă luminați mufa cu telefonul.</li>
+    <li><strong>Defectul a apărut după o mutare</strong>, o căzătură sau după ce cineva s-a împiedicat de cablu.</li>
+  </ul>
+  <p>Dacă nu pornește deloc și nu se aprinde niciun led, problema e în altă parte: vedeți <a href="/ps5-nu-porneste/">PS5 nu pornește</a>.</p>
+</section>
+
+<section class="sec">
+  <h2>Trei verificări de făcut acasă, înainte să veniți</h2>
+  <ol>
+    <li><strong>Alt cablu HDMI și altă intrare la televizor.</strong> Ideal, încercați și pe alt televizor sau monitor. Un cablu defect costă câteva zeci de lei, nu 350.</li>
+    <li><strong>Pornire în Safe Mode.</strong> Cu consola oprită, țineți apăsat butonul de pornire până la al doilea bip, după circa 7 secunde. Dacă aici apare imagine, mufa e probabil bună și trebuie schimbată doar rezoluția, din opțiunea de ieșire video.</li>
+    <li><strong>Uitați-vă în mufă cu lanterna.</strong> Nu încercați să îndreptați pinii cu un ac sau cu o pensetă. Un pin rupt poate face scurtcircuit și atunci reparația nu mai e doar o mufă.</li>
+  </ol>
+</section>
+
+<section class="sec">
+  <h2>Ce facem în cele 2–3 ore</h2>
+  <p>Mufa HDMI nu e un modul care se scoate și se pune la loc. Este lipită direct pe placa principală, cu pini foarte apropiați, așa că lucrăm la microscop.</p>
+  <ol>
+    <li><strong>Verificăm gratuit</strong> consola și confirmăm că defectul e la mufă, nu la cablu sau la circuitul video.</li>
+    <li><strong>Demontăm complet</strong> consola, până la placă. Aici ajungem și la radiator, deci curățarea se face în aceeași lucrare.</li>
+    <li><strong>Scoatem mufa veche</strong> controlat, cu aer cald, ca să nu ridicăm traseele de sub ea.</li>
+    <li><strong>Curățăm și verificăm fiecare contact</strong> de pe placă. Dacă un traseu s-a desprins, îl refacem.</li>
+    <li><strong>Lipim mufa nouă</strong>, compatibilă HDMI 2.1, și verificăm pinii la microscop, unul câte unul.</li>
+    <li><strong>Refacem interfața termică și testăm</strong> consola în joc, pe televizor, înainte să v-o predăm.</li>
+  </ol>
+  <p>Lăsați consola și reveniți după ea în aceeași zi, dacă avem loc. Sunați înainte, ca să vă rezervăm intervalul: cele 2–3 ore se numără din momentul în care începem lucrul.</p>
+</section>
+
+<section class="sec">
+  <h2>O lucrare făcută la noi, înainte și după</h2>
+  <p>PS5 adus fără imagine. Mufa era defectă, cu oxid în jur. Am scos-o, am curățat zona și am lipit una nouă.</p>
+  <div class="grid g2" style="margin-top:12px">
+    <figure style="margin:0"><img src="/img/ps5-mufa-hdmi-arsa-inainte.webp" alt="Mufa HDMI defectă pe placa unui PS5, cu oxid în jurul pinilor" width="480" height="511" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block" /><figcaption style="font-size:13.5px;color:var(--mut);margin-top:6px;text-align:center">Înainte: mufă defectă, cu oxid.</figcaption></figure>
+    <figure style="margin:0"><img src="/img/ps5-mufa-hdmi-noua-dupa.webp" alt="Mufă HDMI nouă lipită pe placa unui PS5, după reparație" width="480" height="384" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block" /><figcaption style="font-size:13.5px;color:var(--mut);margin-top:6px;text-align:center">După: mufă nouă, contacte curate.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Cât costă înlocuirea mufei HDMI la PS5</h2>
+  <div class="price-row"><span>Diagnosticare, orice ați decide</span><b>GRATUITĂ</b></div>
+  <div class="price-row"><span>Înlocuire mufă HDMI PS5, Slim sau Pro</span><b>350 – 400 lei</b></div>
+  <div class="price-row"><span>Curățare completă și interfață termică nouă, la aceeași lucrare</span><b>INCLUSĂ</b></div>
+  <p style="margin-top:12px">Diferența de 50 de lei o face starea plăcii de sub mufă. Dacă ați mai încercat o reparație sau s-au rupt trasee, durează mai mult. Prețul ferm îl aflați înainte să începem, iar restul lucrărilor sunt pe pagina de <a href="/reparatii-ps5-bucuresti/">reparații PS5</a>.</p>
+</section>
+
+<section class="sec">
+  <h2>Când nu e doar mufa</h2>
+  <p>După o furtună sau un televizor conectat la o priză fără împământare, supratensiunea poate trece prin mufă și ajunge la circuitul care prelucrează semnalul video. Din afară, simptomul e același. De aceea măsurăm înainte de lipire: dacă e afectat și circuitul, vă spunem costul și durata separat, iar dumneavoastră decideți.</p>
+  <h3>Cum evitați o a doua reparație</h3>
+  <p>Scoateți cablul ținând de mufă, nu de fir. Nu mutați consola cu el conectat și lăsați-i puțin joc în spatele mobilei, ca să nu apese în jos. O mufă HDMI cedează de obicei mecanic, nu de uzură.</p>
+</section>
+
+<section class="sec">
+  <h2>📦 Nu sunteți din București?</h2>
+  <p>Trimiteți consola prin curier, cu cablul de alimentare și fără disc în ea. Intră în lucru în funcție de programările din atelier, iar transportul îl plătiți dumneavoastră, dus și întors. Vedeți <a href="/reparatii-prin-curier/">cum se împachetează și ce condiții avem</a>.</p>
+</section>
+<section class="sec">
+  <h2>❓ Întrebări frecvente</h2>
+  <Faq items={faq} />
+</section>
+<Cta titlu="🔌 PS5 fără imagine?" text="Sunați-ne și vă spunem când avem loc. Reparația durează 2–3 ore, iar diagnosticarea e gratuită." />
+<p style="font-size:14px;color:var(--mut)">Vedeți și: <a href="/reparatii-ps5-bucuresti/">reparații PS5 București</a>, <a href="/joystick-tmr-ps5/">joystick TMR la controllerul PS5</a>, <a href="/mentenanta-console-ps4-ps5-xbox/">mentenanță PS5</a>, <a href="/ps5-nu-porneste/">PS5 nu pornește</a>.</p>
+</div>
+</Base>

@@ -6,17 +6,16 @@ import Cta from '../components/Cta.astro';
 import { IMG } from '../data/images';
 import { SITE } from '../data/site';
 import { breadcrumb, graf, serviciu } from '../data/schema';
-const title = 'Reparații PS5 București | Service PS5, Slim și Pro';
-const desc = 'Service PS5 în București: port HDMI, lichid metalic, cititor de disc, SSD, supraîncălzire, drift la DualSense. Diagnosticare gratuită, curățare inclusă.';
+const title = 'Reparații PS5 București | HDMI și Controller în 2–3 ore';
+const desc = 'Service PS5 în București: mufă HDMI 350–400 lei și joystick TMR 150 lei, în 2–3 ore. Curățare inclusă la reparație, diagnostic gratuit, garanție 6 luni.';
 
 const preturi = [
   ['Curățare completă + pastă termică (inclusă gratuit în orice reparație)', '200 lei'],
-  ['Reparare port HDMI (microsoldare)', '350 – 400 lei'],
+  ['Înlocuire mufă HDMI, prin microsoldare (2–3 ore)', '350 – 400 lei'],
   ['Înlocuire cititor de disc / reparare drive', '150 – 350 lei'],
   ['Reparare sursă de alimentare', '100 – 300 lei'],
-  ['Reparare drift controller DualSense', '150 lei'],
   ['Reparare butoane sau trigger DualSense', '30 – 80 lei'],
-  ['Joystick-uri magnetice TMR la DualSense (ambele stick-uri, factură, garanție 6 luni)', '150 lei / manetă'],
+  ['Reparare drift la DualSense, cu joystick-uri TMR, ambele (2–3 ore)', '150 lei / manetă'],
   ['Curățare după lichid vărsat', 'de la 150 lei'],
   ['Upgrade SSD NVMe (montare + configurare)', 'de la 100 lei + SSD'],
   ['Resoftare PS5 / Xbox Series', 'de la 150 lei'],
@@ -27,12 +26,12 @@ const faq = [
  { q: 'Ce este lichidul metalic din PS5 și de ce contează?', a: 'PlayStation 5 nu folosește pastă termică obișnuită între procesor și radiator, ci un aliaj metalic lichid, mult mai conductiv termic. În timp acesta se poate deplasa sau se poate „usca" pe margini, iar consola începe să se supraîncălzească. Reaplicarea lui cere experiență: lichidul metalic este electric conductiv și, dacă ajunge pe componentele din jur, distruge placa. Noi izolăm zona înainte de aplicare și verificăm temperaturile după montaj.' },
  { q: 'PS5-ul meu face zgomot puternic. Ce poate fi?', a: 'Cauza cea mai frecventă este praful acumulat pe ventilator și pe radiator. După 1–2 ani de utilizare fluxul de aer se blochează, iar ventilatorul compensează prin turație maximă. O curățare profesională cu verificarea lichidului metalic rezolvă problema complet. Mai rar, zgomotul vine de la lagărul ventilatorului, care se înlocuiește.' },
  { q: 'PS5 nu mai citește discurile. Se repară?', a: 'Da. La modelele cu unitate optică problemele apar la lentila laser (murdară sau slăbită), la motorul de antrenare sau la cureaua de încărcare a discului. Curățăm și recalibrăm lentila, iar dacă drive-ul este defect îl înlocuim. Atenție: la PS5 unitatea optică este asociată prin software cu placa consolei, deci nu se poate monta pur și simplu una luată de pe altă consolă — reasocierea o facem noi.' },
- { q: 'Se poate repara drift-ul la DualSense?', a: 'Da. Drift-ul (mișcarea involuntară a stick-ului analogic) se rezolvă prin înlocuirea modulului de joystick. Folosim module de calitate și calibrăm controllerul după înlocuire. Reparația durează de regulă o zi și costă 150 lei.' },
- { q: 'Montați joystick-uri Hall Effect pe DualSense?', a: 'Da. Înlocuim ambele stick-uri ale controllerului DualSense cu module Hall Effect (TMR), care citesc poziția magnetic, fără contact mecanic, și de aceea nu mai fac drift în timp. Upgrade-ul pentru ambele joystick-uri costă 150 lei, cu calibrare inclusă.' },
+ { q: 'Se poate repara drift-ul la DualSense?', a: 'Da. Drift-ul (mișcarea involuntară a stick-ului analogic) se rezolvă prin înlocuirea modulului de joystick. Montăm module TMR, cu citire magnetică, și calibrăm controllerul după înlocuire. Reparația durează 2–3 ore, în funcție de disponibilitate, și costă 150 lei.' },
+ { q: 'Ce joystick-uri montați: Hall Effect sau TMR?', a: 'TMR. Ambele tehnologii citesc poziția magnetic, fără contact, deci senzorul nu se mai tocește, dar TMR consumă mai puțin și e mai precis la mișcări mici. Ambele joystick-uri costă 150 lei, cu montaj și calibrare. Detalii pe pagina <a href="/joystick-tmr-ps5/">joystick TMR pentru PS5</a>.' },
  { q: 'PS5-ul se oprește singur în timpul jocurilor. Ce fac?', a: 'Oprirea în timpul jocurilor indică de obicei supraîncălzire: lichid metalic deplasat, praf acumulat sau ventilator cu performanță redusă. Mai rar, poate fi o problemă pe placa principală sau pe sursa de alimentare. Consultați și <a href="/ps5-se-opreste-singur/">ghidul nostru detaliat despre PS5 care se oprește singur</a>.' },
  { q: 'Am vărsat lichid pe consolă. Ce fac imediat?', a: 'Nu o porniți și nu o puneți la priză — curentul prin plăcile ude face cel mai mare rău. Scoateți-o din priză și aduceți-o cât mai repede. O demontăm complet, curățăm oxidul de pe plăci în baie cu ultrasunete și o uscăm controlat. Cu cât ajunge mai devreme la noi, cu atât cresc șansele de recuperare.' },
  { q: 'Reparați și PS5 Slim sau PS5 Pro?', a: 'Da, reparăm toate modelele: PS5 original (CFI-10xx, 11xx, 12xx), PS5 Slim (CFI-20xx) și PS5 Pro (CFI-70xx), cu disc sau Digital. Prețurile intervențiilor sunt aceleași; diferă doar demontarea și piesele compatibile. Spuneți-ne modelul de pe etichetă când sunați, ca să știm ce pregătim.' },
- { q: 'Cât durează o reparație de PS5?', a: 'În funcție de disponibilitate, multe reparații le facem chiar în aceeași zi. Intervențiile uzuale (curățare, lichid metalic, DualSense drift) se fac în 24–48 de ore. Reparațiile de port HDMI durează 1–2 zile. Intervențiile pe placa principală pot necesita 3–5 zile lucrătoare, în funcție de complexitate și de piesele necesare.' },
+ { q: 'Cât durează o reparație de PS5?', a: 'În funcție de disponibilitate, multe reparații le facem chiar în aceeași zi. Mufa HDMI și reparația controllerului DualSense durează 2–3 ore fiecare, din momentul în care începem. Curățarea cu metal lichid se face de regulă în 24–48 de ore. Intervențiile pe placa principală pot necesita 3–5 zile lucrătoare, în funcție de complexitate și de piesele necesare.' },
  { q: 'Curățarea se plătește separat de reparație?', a: 'Nu. Orice consolă pe care o reparăm pleacă de la noi curățată complet și cu pasta termică sau lichidul metalic reîmprospătate, fără cost suplimentar. Plătiți doar intervenția pentru care ați adus consola. Curățarea se plătește separat doar dacă o aduceți exclusiv pentru mentenanță, fără altă reparație.' },
 ];
 const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -55,6 +54,38 @@ const schemaSEO = graf(
 <div class="wrap">
 
 <section class="sec">
+  <h2>Cele mai cerute reparații de PS5</h2>
+  <div class="grid g3">
+    <div class="card"><div class="ico">🔌</div><h3><a href="/reparatie-mufa-hdmi-ps5/">Mufă HDMI</a></h3><p>Consola pornește, dar televizorul nu primește imagine. <strong>350–400 lei, în 2–3 ore</strong>, cu mufă nouă și curățarea consolei inclusă.</p></div>
+    <div class="card"><div class="ico">🕹️</div><h3><a href="/joystick-tmr-ps5/">Controller cu joystick TMR</a></h3><p>Drift la DualSense. Montăm ambele stick-uri cu senzori magnetici, fără uzură prin contact. <strong>150 lei, în 2–3 ore</strong>.</p></div>
+    <div class="card"><div class="ico">🌡️</div><h3><a href="/mentenanta-console-ps4-ps5-xbox/">Curățare și metal lichid</a></h3><p>Ventilatorul urlă sau consola se oprește singură. <strong>200 lei</strong> ca mentenanță separată, gratuit la orice altă reparație.</p></div>
+  </div>
+  <p style="margin-top:12px;font-size:14.5px;color:var(--mut)">Duratele se numără din momentul în care începem lucrul și depind de disponibilitate. Sunați înainte și vă spunem când vă putem primi.</p>
+</section>
+
+<section class="sec">
+  <h2>💰 Cât costă o reparație de PS5</h2>
+  <div class="tbl-wrap"><table class="tb"><thead><tr><th>Intervenție</th><th>Preț orientativ</th></tr></thead><tbody>
+    {preturi.map(r => <tr><td>{r[0]}</td><td><strong>{r[1]}</strong></td></tr>)}
+  </tbody></table></div>
+  <p style="font-size:14.5px">Consola nu dă niciun semn de viață? Vedeți ghidul <a href="/ps5-nu-porneste/">PS5 nu pornește</a>.</p>
+  <p style="margin-top:12px;font-size:14.5px;color:var(--mut)">Prețurile includ manopera și curățarea completă a consolei. Valoarea exactă o aflați după diagnosticare, care este gratuită și nu vă obligă la nimic — dacă nu vă convine prețul, luați consola înapoi fără să plătiți nimic. Vedeți și <a href="/preturi/">lista completă de prețuri</a>.</p>
+</section>
+
+<section class="sec">
+  <h2>Ce are PS5-ul dumneavoastră? Găsiți simptomul</h2>
+  <div class="tbl-wrap"><table class="tb"><thead><tr><th>Ce observați</th><th>Cauza cea mai probabilă</th><th>Cât costă</th></tr></thead><tbody>
+    <tr><td>Led alb, dar fără imagine pe televizor</td><td><a href="/reparatie-mufa-hdmi-ps5/">Mufa HDMI</a></td><td>350 – 400 lei</td></tr>
+    <tr><td>Personajul sau camera se mișcă singure</td><td><a href="/joystick-tmr-ps5/">Joystick uzat la DualSense</a></td><td>150 lei</td></tr>
+    <tr><td>Se oprește după o oră de joc, ventilator zgomotos</td><td><a href="/ps5-se-opreste-singur/">Praf sau metal lichid deplasat</a></td><td>200 lei</td></tr>
+    <tr><td>Nu citește discul sau îl scoate afară</td><td>Lentila sau cititorul de disc</td><td>150 – 350 lei</td></tr>
+    <tr><td>Niciun led, niciun bip</td><td><a href="/ps5-nu-porneste/">Sursa sau placa principală</a></td><td>de la 100 lei</td></tr>
+    <tr><td>Rămâne în Safe Mode sau cere mereu actualizare</td><td>Software-ul de sistem sau SSD-ul</td><td>de la 150 lei</td></tr>
+  </tbody></table></div>
+  <p style="margin-top:12px">Tabelul vă orientează, nu înlocuiește verificarea. Același simptom poate avea două cauze, iar diferența se vede abia la măsurători. Diagnosticarea e gratuită și nu vă obligă să reparați.</p>
+</section>
+
+<section class="sec">
   <h2>🧼 Curățare gratuită inclusă în orice reparație PS5</h2>
   <p>Orice consolă care intră în atelier pentru o reparație pleacă de la noi <strong>curățată complet, cu lichidul metalic sau pasta termică reîmprospătate și cu pad-urile termice verificate</strong> — fără cost suplimentar. Nu o facturăm separat, pentru că oricum demontăm consola ca să ajungem la placă, iar o consolă care se întoarce curată și răcită corect nu se mai întoarce peste trei luni cu aceeași problemă.</p>
   <p>Plătiți doar intervenția pentru care ați adus consola. Curățarea se plătește separat doar dacă aduceți consola exclusiv pentru <a href="/mentenanta-console-ps4-ps5-xbox/">mentenanță preventivă</a>, fără altă reparație.</p>
@@ -73,25 +104,16 @@ const schemaSEO = graf(
 <section class="sec">
   <h2>Servicii de reparație PS5</h2>
   <div class="grid g3">
-    <div class="card"><div class="ico">🔌</div><h3>Reparație port HDMI</h3><p>Portul HDMI defect sau deteriorat — nu mai trimite semnal la TV. Îl înlocuim prin microsoldare profesională pe placa principală, cu port nou și testare completă a semnalului 4K/120Hz.</p></div>
+    <div class="card"><div class="ico">🔌</div><h3>Reparație port HDMI</h3><p>Portul HDMI defect sau deteriorat — nu mai trimite semnal la TV. Îl înlocuim prin microsoldare pe placa principală, în 2–3 ore. Vedeți <a href="/reparatie-mufa-hdmi-ps5/">reparație mufă HDMI PS5</a>.</p></div>
     <div class="card"><div class="ico">🌡️</div><h3>Lichid metalic și supraîncălzire</h3><p>PS5 folosește aliaj metalic lichid, nu pastă obișnuită. Îl reaplicăm cu izolarea zonei din jurul procesorului și verificăm temperaturile după montaj.</p></div>
     <div class="card"><div class="ico">💿</div><h3>Cititor de disc</h3><p>Nu citește discuri, le scoate singur sau face zgomot. Curățăm și recalibrăm lentila laser, înlocuim motorul sau drive-ul complet, cu reasociere software la placă.</p></div>
     <div class="card"><div class="ico">💾</div><h3>SSD și upgrade de spațiu</h3><p>SSD intern defect, erori de citire/scriere, consola nu instalează jocuri. Montăm și configurăm și SSD-uri NVMe suplimentare, cu radiator compatibil.</p></div>
-    <div class="card"><div class="ico">🎮</div><h3>DualSense drift</h3><p>Stick-ul analogic se mișcă singur sau nu răspunde corect. Înlocuim modulul de joystick, calibrăm și testăm. Lucrăm și pe <a href="/reparatii-controllere-ps4-ps5-xbox/">controllere PS4 și Xbox</a>.</p></div>
+    <div class="card"><div class="ico">🎮</div><h3>DualSense drift</h3><p>Stick-ul analogic se mișcă singur sau nu răspunde corect. Montăm <a href="/joystick-tmr-ps5/">joystick-uri TMR</a>, calibrăm și testăm, în 2–3 ore. Lucrăm și pe <a href="/reparatii-controllere-ps4-ps5-xbox/">controllere PS4 și Xbox</a>.</p></div>
     <div class="card"><div class="ico">💧</div><h3>Curățare după lichid vărsat</h3><p>Consolă udată cu băutură sau apă. Demontare completă, curățarea oxidului de pe plăci și uscare controlată. Contează cât de repede ajunge la noi.</p></div>
     <div class="card"><div class="ico">⚡</div><h3>Sursă de alimentare</h3><p>Consola nu pornește, se stinge brusc sau clipește portocaliu. Reparăm sursa la nivel de componentă, nu doar o înlocuim.</p></div>
     <div class="card"><div class="ico">⚙️</div><h3>Resoftare și erori de sistem</h3><p>Erori CE, NW sau SU, consolă blocată în Safe Mode, actualizări eșuate. Resoftăm PS5 și Xbox Series și verificăm integritatea hardware-ului.</p></div>
     <div class="card"><div class="ico">🌀</div><h3>Ventilator zgomotos</h3><p>Zgomot de turbină chiar și în meniu. Curățare, iar dacă lagărul este uzat, înlocuirea ventilatorului cu unul original ca dimensiune și debit.</p></div>
   </div>
-</section>
-
-<section class="sec">
-  <h2>💰 Cât costă o reparație de PS5</h2>
-  <div class="tbl-wrap"><table class="tb"><thead><tr><th>Intervenție</th><th>Preț orientativ</th></tr></thead><tbody>
-    {preturi.map(r => <tr><td>{r[0]}</td><td><strong>{r[1]}</strong></td></tr>)}
-  </tbody></table></div>
-  <p style="font-size:14.5px">Consola nu dă niciun semn de viață? Vedeți ghidul <a href="/ps5-nu-porneste/">PS5 nu pornește</a>.</p>
-  <p style="margin-top:12px;font-size:14.5px;color:var(--mut)">Prețurile includ manopera și curățarea completă a consolei. Valoarea exactă o aflați după diagnosticare, care este gratuită și nu vă obligă la nimic — dacă nu vă convine prețul, luați consola înapoi fără să plătiți nimic. Vedeți și <a href="/preturi/">lista completă de prețuri</a>.</p>
 </section>
 
 <section class="sec">
@@ -115,7 +137,7 @@ const schemaSEO = graf(
   <p>Portul HDMI al PS5 este vulnerabil la deteriorări mecanice (cablu forțat, consolă mutată cu cablul conectat) și la supratensiuni. Simptomele: ecran negru la TV, semnal intermitent, imagine cu artefacte sau lipsa totală a semnalului video. Înlocuim portul prin microsoldare la microscop, cu port HDMI 2.1 compatibil, și testăm semnalul la rezoluție completă 4K/120Hz. Dacă supratensiunea a afectat și cipul de control al semnalului, vă spunem asta la diagnosticare, înainte să începem.</p>
 
   <h3>Lichidul metalic — particularitatea PlayStation 5</h3>
-  <p>Spre deosebire de PS4 sau de un laptop, PlayStation 5 nu are pastă termică între procesor și radiator, ci un <strong>aliaj metalic lichid</strong>, mult mai bun conductor de căldură. Sony a ales soluția asta pentru că procesorul consolei disipă multă căldură într-un spațiu mic. Problema apare în timp: aliajul se poate deplasa spre marginea cipului, mai ales dacă consola a stat mult timp culcată sau a fost transportată în poziții diferite, iar contactul termic se pierde parțial. Consola începe să urle, apoi să se oprească singură în jocurile solicitante.</p>
+  <p>Spre deosebire de PS4 sau de un laptop, PlayStation 5 nu are pastă termică între procesor și radiator, ci un <strong>aliaj metalic lichid</strong>, mult mai bun conductor de căldură. Sony a ales soluția asta pentru că procesorul consolei disipă multă căldură într-un spațiu mic. Problema apare în timp: aliajul se poate deplasa spre marginea cipului, mai ales după transport sau după ani de funcționare la temperaturi mari. Au fost raportate mai multe cazuri la consolele ținute în picioare, dar îl găsim deplasat și la cele așezate orizontal. Când se întâmplă, contactul termic se pierde parțial. Consola începe să urle, apoi să se oprească singură în jocurile solicitante.</p>
   <p>Reaplicarea lichidului metalic nu este o operațiune banală și nu se face ca o pastă termică obișnuită. Aliajul este <strong>electric conductiv</strong>: dacă ajunge pe componentele din jurul procesorului, scurtcircuitează placa definitiv. De aceea izolăm perimetrul cipului înainte de aplicare, dozăm cantitatea corect și verificăm temperaturile sub sarcină după remontare. Este exact genul de intervenție unde experiența contează mai mult decât scula — și motivul pentru care nu recomandăm să o încercați acasă după un tutorial.</p>
 
   <h3>Cititorul de disc — nu citește, scoate discul sau face zgomot</h3>
@@ -126,15 +148,15 @@ const schemaSEO = graf(
   <p>PS5-ul se oprește singur, ventilatorul urlă sau consola devine fierbinte la atingere? După 1–2 ani de utilizare, praful acumulat în radiator și contactul termic degradat reduc dramatic eficiența răcirii. Curățarea profesională include demontare completă, curățare cu aer comprimat și alcool izopropilic, verificarea sau reaplicarea lichidului metalic, înlocuirea pad-urilor termice și verificarea ventilatorului. Consultați și <a href="/ps5-se-opreste-singur/">ghidul nostru despre PS5 care se oprește singur</a>.</p>
 
   <h3>DualSense — drift și alte probleme</h3>
-  <p>Drift-ul stick-ului analogic este cea mai frecventă problemă a controllerului DualSense. Se manifestă prin mișcări involuntare ale personajului sau camerei în joc. Cauza: uzura mecanică a potențiometrului din modulul de joystick. Alte probleme frecvente: trigger-uri adaptive care nu mai funcționează, butoane care nu răspund, baterie descărcată rapid, mufă USB-C desprinsă. Le rezolvăm pe toate în <a href="/reparatii-controllere-ps4-ps5-xbox/">atelierul nostru de controllere</a>.</p>
+  <p>Drift-ul stick-ului analogic este cea mai frecventă problemă a controllerului DualSense. Se manifestă prin mișcări involuntare ale personajului sau camerei în joc. Cauza: uzura mecanică a potențiometrului din modulul de joystick. Reparația durează 2–3 ore. Alte probleme frecvente: trigger-uri adaptive care nu mai funcționează, butoane care nu răspund, baterie descărcată rapid, mufă USB-C desprinsă. Le rezolvăm pe toate în <a href="/reparatii-controllere-ps4-ps5-xbox/">atelierul nostru de controllere</a>.</p>
 
   <h3>Coduri de eroare frecvente</h3>
   <ul class="checks">
-    <li><strong>CE-108255-1</strong> — eroare de aplicație/joc. Poate indica SSD cu sectoare defecte sau problemă de memorie.</li>
-    <li><strong>CE-100005-6</strong> — eroare la instalarea jocului. SSD plin, defect sau probleme de firmware.</li>
-    <li><strong>NW-102308-4</strong> — eroare de rețea. Verificăm modulul WiFi și antena.</li>
-    <li><strong>SU-101312-8</strong> — eroare de actualizare sistem. Poate necesita reinstalare completă a firmware-ului.</li>
-    <li><strong>CE-112840-6</strong> — problemă la unitatea optică sau la asocierea acesteia cu placa.</li>
+    <li><strong>CE-108255-1</strong> — eroare în joc sau aplicație. Actualizați jocul și consola. Dacă apare în mai multe jocuri, verificăm SSD-ul și temperaturile.</li>
+    <li><strong>CE-100005-6</strong> — discul nu poate fi citit. Curățați discul și încercați altul. Dacă se repetă, cititorul are nevoie de service.</li>
+    <li><strong>SU-101312-8</strong> — consola nu găsește unitatea Blu-ray. Cititorul e deconectat, defect sau neasociat cu placa.</li>
+    <li><strong>NW-102308-4</strong> — eroare de comunicare în rețea. Reporniți routerul și încercați prin cablu, înainte să bănuiți modulul Wi-Fi.</li>
+    <li><strong>CE-112840-6</strong> — problemă de conectare la server. De obicei e internetul sau serviciul PlayStation, nu consola.</li>
   </ul>
 </section>
 
@@ -152,6 +174,19 @@ const schemaSEO = graf(
   <p><strong>Când.</strong> La 12–18 luni pentru o consolă folosită normal, în cameră curată, pe un raft deschis. La 8–12 luni dacă stă în mobilă închisă, dacă în casă sunt animale de companie sau dacă se joacă zilnic titluri grele. Semnalele că a trecut deja momentul: ventilatorul urcă în turație în meniu, nu doar în joc; aerul care iese pe lateral e fierbinte, nu cald; consola se oprește singură după o oră.</p>
   <p><strong>Ce cuprinde.</strong> Demontare completă, curățarea radiatorului și a ventilatorului, verificarea lichidului metalic și reaplicarea lui dacă s-a deplasat, schimbarea pad-urilor termice, curățarea sursei și a cititorului, apoi test sub sarcină cu urmărirea temperaturilor înainte și după. Predăm consola cu valorile măsurate, nu cu „acum e curată".</p>
   <p><strong>Cât costă.</strong> 200 lei dacă aduceți consola doar pentru mentenanță. Dacă o aduceți pentru orice altă reparație, mentenanța completă e inclusă gratuit — oricum demontăm consola ca să ajungem la placă. Vedeți și pagina generală de <a href="/mentenanta-console-ps4-ps5-xbox/">mentenanță console PS4, PS5 și Xbox</a>.</p>
+</section>
+
+<section class="sec">
+  <h2>Merită reparat sau luați alt PS5?</h2>
+  <p>În aproape toate cazurile, merită. O mufă HDMI, o curățare sau un cititor de disc costă o mică parte din prețul unei console noi, iar jocurile și salvările rămân pe ea. Calculul se schimbă când sunt mai multe defecte grave la un loc: lichid vărsat și lăsat mult timp, plus placă și sursă afectate.</p>
+  <p>Mai e o situație în care vă trimitem în altă parte: <strong>consola este încă în garanția Sony</strong>. Dacă o deschidem noi, puteți pierde garanția, așa că mergeți întâi la magazin sau la Sony. Pentru defecte pe care garanția nu le acoperă, cum e o mufă ruptă sau lichidul vărsat, vă ajutăm noi.</p>
+  <h3>Înainte să aduceți consola</h3>
+  <ul class="checks">
+    <li><strong>Salvați progresul în cloud</strong> sau pe USB, dacă încă pornește și aveți cum.</li>
+    <li><strong>Scoateți discul</strong> din unitate.</li>
+    <li><strong>Aduceți cablul de alimentare</strong> și controllerul, dacă problema ține de el.</li>
+    <li><strong>Spuneți-ne dacă a mai fost desfăcută.</strong> Ne scutește de surprize și vă dăm un preț mai exact.</li>
+  </ul>
 </section>
 
 <section class="sec">

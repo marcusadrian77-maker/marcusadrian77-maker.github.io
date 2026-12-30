@@ -8,9 +8,9 @@ import { breadcrumb, graf, serviciu } from '../data/schema';
 const desc = "Drift la controller PS5? Montăm joystick-uri magnetice TMR pe DualSense: 150 lei / manetă, cu factură și garanție 6 luni. Reparăm și PS4, Xbox.";
 const faq = [
  { q: 'Pot trimite controllerul prin curier?', a: 'Da, din toată țara, singur sau în același colet cu consola. Sunați-ne întâi ca să stabilim ce se face și cât costă. Reparația costă 150 de lei și când controllerul vine prin curier. Curieratul îl plătiți dumneavoastră, dus și întors. Condițiile complete sunt pe pagina de reparații prin curier.' },
- { q: 'Cât durează reparația unui controller?', a: 'Majoritatea reparațiilor de controllere se finalizează în aceeași zi. Înlocuirea joystick-urilor sau a butoanelor durează de obicei 1–2 ore, iar reparațiile mai complexe (placă de bază, triggere adaptive PS5) pot necesita până la 24 de ore.' },
+ { q: 'Cât durează reparația unui controller?', a: 'Înlocuirea joystick-urilor, inclusiv cu module TMR, durează 2–3 ore, în funcție de disponibilitate. Sunați înainte să veniți. Schimbarea butoanelor durează mai puțin, iar reparațiile mai complexe (placă de bază, triggere adaptive PS5) pot necesita până la 24 de ore.' },
  { q: 'Se poate repara drift-ul de joystick sau trebuie înlocuit controllerul?', a: 'Da, drift-ul se repară prin înlocuirea modulului de joystick analog. Este o intervenție frecventă, cu piese disponibile pe stoc, și costă 150 de lei, mult mai puțin decât un controller nou (250–350 lei).' },
- { q: 'Ce este upgrade-ul Hall Effect și cât costă?', a: 'Joystick-urile originale citesc poziția prin contact mecanic, care se tocește și produce drift. Stick-urile Hall Effect sau TMR citesc poziția magnetic, fără contact, deci nu mai fac drift în timp. La DualSense, upgrade-ul pentru ambele stick-uri costă 150 de lei.' },
+ { q: 'Ce este upgrade-ul Hall Effect și cât costă?', a: 'Joystick-urile originale citesc poziția prin contact mecanic, care se tocește și produce drift. Stick-urile Hall Effect și TMR citesc poziția magnetic, fără contact, deci nu mai fac drift din uzură. La DualSense montăm TMR: ambele stick-uri costă 150 de lei, în 2–3 ore.' },
  { q: 'Cum îmi dau seama că am drift?', a: 'Personajul sau camera se mișcă singure în joc, cursorul din meniu sare fără să atingeți stick-ul, sau trebuie să împingeți stick-ul în direcția opusă ca să stea pe loc. Apare de obicei întâi la stick-ul stâng, cel folosit pentru mers.' },
  { q: 'Oferiți garanție pentru reparațiile de controllere?', a: 'Da, toate reparațiile de controllere beneficiază de garanție scrisă de 6 luni. Dacă problema reapare în perioada de garanție, o remediem gratuit.' },
 ];
@@ -25,7 +25,7 @@ const schemaAll = graf(serviciu({ nume: 'Reparații controllere PS4, PS5, Xbox',
   <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
 </div></div>
 <div class="wrap">
-<section class="sec"><div class="note-green">🎮 <strong>Joystick-uri magnetice TMR pe DualSense: 150 lei / manetă</strong> — înlocuim ambele stick-uri cu module TMR, care citesc poziția magnetic, fără contact, deci nu se tocesc și nu mai fac drift de uzură. Montaj inclus, <strong>factură și garanție 6 luni</strong>.</div></section>
+<section class="sec"><div class="note-green">🎮 <strong>Joystick-uri magnetice TMR pe DualSense: 150 lei / manetă</strong> — înlocuim ambele stick-uri cu module TMR, care citesc poziția magnetic, fără contact, deci nu se tocesc și nu mai fac drift de uzură. Montaj în <strong>2–3 ore</strong>, cu <strong>factură și garanție 6 luni</strong>. Detalii: <a href="/joystick-tmr-ps5/">joystick TMR pentru PS5</a>.</div></section>
 <section class="sec">
   <h2>Cele Mai Frecvente Probleme ale Controllerelor</h2>
   <div class="grid g3">
@@ -54,7 +54,7 @@ const schemaAll = graf(serviciu({ nume: 'Reparații controllere PS4, PS5, Xbox',
   <h2>Tipuri de Defecțiuni și Soluții</h2>
 
   <h3>Drift Joystick (Stick Analogic)</h3>
-  <p>Drift-ul este cea mai răspândită problemă la controllere, afectând atât DualShock 4, DualSense, cât și controllerele Xbox. Se manifestă prin mișcarea involuntară a personajului sau a camerei, chiar când nu atingeți joystick-ul. Cauza este uzura mecanică a modulului analogic — un potențiometru care se degradează în timp prin utilizare intensă. Soluția este înlocuirea modulului analog complet cu unul nou, de calitate superioară. Intervenția durează de obicei sub o oră.</p>
+  <p>Drift-ul este cea mai răspândită problemă la controllere, afectând atât DualShock 4, DualSense, cât și controllerele Xbox. Se manifestă prin mișcarea involuntară a personajului sau a camerei, chiar când nu atingeți joystick-ul. Cauza este uzura mecanică a modulului analogic — un potențiometru care se degradează în timp prin utilizare intensă. Soluția este înlocuirea modulului analog complet cu unul nou, de calitate superioară. Intervenția durează 2–3 ore, cu test și calibrare.</p>
 
   <h3>Butoane și Triggere Defecte</h3>
   <p>Butoanele (X, O, A, B etc.) pot deveni nereactive sau pot rămâne apăsate din cauza acumulării de murdărie sub membrană sau a deteriorării contactelor de cauciuc. Triggerele L2/R2 (PS4/PS5) și LT/RT (Xbox) se pot rupe mecanic sau pierd revenirea elastică. La controllerele DualSense de PS5, triggerele adaptive au un mecanism intern complex care poate necesita înlocuirea motorului sau a angrenajelor.</p>
@@ -147,7 +147,7 @@ const schemaAll = graf(serviciu({ nume: 'Reparații controllere PS4, PS5, Xbox',
 </section>
 
 <section class="sec">
-  <p>Pentru PlayStation 5 avem o pagină dedicată, cu defecțiunile specifice consolei și prețurile lor: <a href="/reparatii-ps5-bucuresti/">reparații PS5 București</a>.</p>
+  <p>Pentru PlayStation 5 avem o pagină dedicată, cu defecțiunile specifice consolei și prețurile lor: <a href="/reparatii-ps5-bucuresti/">reparații PS5 București</a>. Dacă problema e la imagine, vedeți <a href="/reparatie-mufa-hdmi-ps5/">reparație mufă HDMI PS5</a>.</p>
 </section>
 
 <Cta titlu="🕹️ Controller Defect? Sunați-ne!" />
