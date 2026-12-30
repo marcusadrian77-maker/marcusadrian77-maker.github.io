@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { IMG } from '../data/images';
+import { SITE } from '../data/site';
+import { breadcrumb, graf } from '../data/schema';
+import { ORASE_CONSOLE } from '../data/orase-console';
+const title = 'Reparații Console prin Curier | PS5 și Manete, Toată Țara';
+const desc = 'Trimiteți PS5-ul sau maneta prin curier din orice oraș: joystick TMR 150 lei, mufă HDMI 350–400 lei, mentenanță 200 lei. Diagnostic gratuit, garanție 6 luni.';
+const regiuni = [
+  ['Transilvania', 'Sibiu, Târgu Mureș, Alba Iulia, Bistrița, Deva, Hunedoara, Mediaș, Miercurea Ciuc, Sfântu Gheorghe'],
+  ['Banat, Crișana și Maramureș', 'Oradea, Arad, Reșița, Lugoj, Baia Mare, Satu Mare, Zalău, Sighetu Marmației'],
+  ['Moldova', 'Bacău, Suceava, Botoșani, Piatra Neamț, Roman, Vaslui, Bârlad, Focșani, Onești'],
+  ['Muntenia', 'Ploiești, Pitești, Târgoviște, Buzău, Râmnicu Sărat, Călărași, Slobozia, Giurgiu, Alexandria'],
+  ['Oltenia', 'Râmnicu Vâlcea, Slatina, Târgu Jiu, Drobeta-Turnu Severin, Caracal'],
+  ['Dobrogea și Dunărea de Jos', 'Tulcea, Galați, Brăila, Mangalia, Medgidia'],
+];
+const faq = [
+  { q: 'Din ce orașe pot trimite consola?', a: 'Din orice localitate în care ajunge un curier, oraș sau sat. Lista de pe pagină e orientativă, nu o limită.' },
+  { q: 'Cine plătește transportul la console și manete?', a: 'Dumneavoastră, la dus și la întors, cu firma de curierat pe care o alegeți. Prețul reparației vi-l spunem separat, înainte să începem.' },
+  { q: 'Trimit și jocurile sau cablurile?', a: 'Jocurile nu. Cablul de alimentare, da, dacă aparatul nu pornește. Cablul HDMI îl puneți doar dacă bănuiți că el e de vină.' },
+  { q: 'Trebuie să vă dau parola contului PlayStation?', a: 'Nu. Nu o scrieți pe bilet și nu ne-o trimiteți în mesaje.' },
+  { q: 'Garanția e valabilă dacă locuiesc în alt oraș?', a: 'Da, 6 luni la console și controllere, la fel ca pentru clienții din București. Aparatul se verifică tot în atelierul nostru.' },
+];
+const schemaSEO = graf(
+  { '@type': 'Service', serviceType: 'Reparații console', name: 'Reparații console și controllere prin curier', url: SITE.domeniu + '/reparatii-console-prin-curier/', description: desc,
+    areaServed: { '@type': 'Country', name: 'România' },
+    provider: { '@type': 'ElectronicsStore', name: 'Marcus Electronics', telephone: '+40765461357', url: SITE.domeniu + '/' } },
+  breadcrumb([{ name: 'Reparații PS5', url: '/reparatii-ps5-bucuresti/' }, { name: 'Console prin curier', url: '/reparatii-console-prin-curier/' }]),
+  { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+);
+---
+<Base title={title} description={desc} schemaExtra={schemaSEO} image={IMG.ogConsola}>
+<div class="hero"><div class="wrap">
+  <span class="badge">📦 PS5 ȘI MANETE · DIN TOATĂ ȚARA</span>
+  <h1>Reparații console și manete prin curier</h1>
+  <p class="lead">Consola sau maneta pleacă din orașul dumneavoastră și se întoarce reparată. Atelierul e unul singur, în București, iar prețul îl aflați înainte de orice lucrare.</p>
+  <div class="pills"><span>🔍 Diagnosticare gratuită</span><span>🕹️ Manetă TMR 150 lei</span><span>🛡️ Garanție 6 luni</span></div>
+  <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+  <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+</div></div>
+<div class="wrap">
+<section class="sec">
+  <h2>Ce reparăm și cât costă</h2>
+  <div class="price-row"><span><a href="/joystick-tmr-ps5/">Manetă PS5 cu drift</a>, ambele joystick-uri TMR</span><b>150 lei</b></div>
+  <div class="price-row"><span><a href="/reparatie-mufa-hdmi-ps5/">PS5 fără imagine</a>, mufă HDMI nouă</span><b>350 – 400 lei</b></div>
+  <div class="price-row"><span><a href="/mentenanta-console-ps4-ps5-xbox/">Mentenanță PS5</a>, recomandată la 12 luni</span><b>200 lei</b></div>
+  <div class="price-row"><span><a href="/ps5-nu-porneste/">PS5 care nu pornește</a>, placă de bază</span><b>de la 200 lei</b></div>
+  <p style="margin-top:12px">La console, manopera minimă prin curier e de 200 de lei, fără piese. La manete nu se aplică. Primim și <a href="/reparatii-ps4-bucuresti/">PS4</a>, <a href="/reparatii-xbox-bucuresti/">Xbox</a> și <a href="/reparatii-controllere-ps4-ps5-xbox/">controllerele lor</a>.</p>
+</section>
+<section class="sec">
+  <h2>Orașe din care primim console</h2>
+  <div class="grid g3">
+    {ORASE_CONSOLE.map(o => <div class="card"><h3><a href={`/reparatii-ps5-${o.slug}/`}>{o.nume}</a></h3><p>{o.lead}</p></div>)}
+  </div>
+  <div class="tbl-wrap" style="margin-top:16px"><table class="tb"><thead><tr><th>Zonă</th><th>Alte orașe</th></tr></thead><tbody>
+    {regiuni.map(([z, l]) => <tr><td><strong>{z}</strong></td><td>{l}</td></tr>)}
+  </tbody></table></div>
+  <p style="margin-top:12px">Nu vă găsiți orașul? Nu contează. Dacă ajunge curierul la dumneavoastră, ajunge și consola la noi.</p>
+</section>
+<section class="sec">
+  <h2>Cum pregătiți un PS5 pentru drum</h2>
+  <ol>
+    <li><strong>Sunați-ne cu modelul și defectul.</strong> Primiți adresa și un preț orientativ.</li>
+    <li><strong>Copiați salvările</strong> în cloud, dacă aveți PlayStation Plus și consola încă pornește.</li>
+    <li><strong>Scoateți discul</strong>, stick-urile USB și suportul vertical.</li>
+    <li><strong>Înveliți consola</strong> în cel puțin două straturi de folie cu bule. Capacele albe se zgârie și crapă la colțuri.</li>
+    <li><strong>Alegeți o cutie tare</strong>, cu loc de umplutură pe toate părțile. Scuturați-o: nu trebuie să se audă nimic.</li>
+    <li><strong>Declarați valoarea la curier</strong> și faceți câteva poze înainte să închideți cutia, inclusiv cu seria consolei.</li>
+  </ol>
+</section>
+<section class="sec">
+  <h2>După ce ajunge la noi</h2>
+  <p>O verificăm și vă sunăm. Dacă sunteți de acord cu prețul, ne apucăm de lucru. Mufa HDMI și maneta iau câte 2–3 ore fiecare, în funcție de disponibilitate, iar o reparație de placă poate dura câteva zile. Coletul se întoarce cu garanția în el. Condițiile pentru toate aparatele, inclusiv laptopuri și soundbar, sunt la <a href="/reparatii-prin-curier/">reparații prin curier</a>.</p>
+</section>
+<section class="sec">
+  <h2>❓ Întrebări frecvente</h2>
+  <Faq items={faq} />
+</section>
+<Cta titlu="📦 Trimiteți consola sau maneta?" text="Sunați înainte: vă spunem dacă merită, cât costă și unde expediați." />
+</div>
+</Base>

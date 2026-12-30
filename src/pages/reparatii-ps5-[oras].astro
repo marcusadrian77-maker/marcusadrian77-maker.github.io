@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { IMG } from '../data/images';
+import { SITE } from '../data/site';
+import { breadcrumb, graf } from '../data/schema';
+import { ORASE_CONSOLE } from '../data/orase-console';
+export function getStaticPaths() {
+  return ORASE_CONSOLE.map(o => ({ params: { oras: o.slug }, props: { o } }));
+}
+const { o } = Astro.props;
+const url = `/reparatii-ps5-${o.slug}/`;
+const title = `Reparații PS5 ${o.nume} | Console și Manete prin Curier`;
+const altele = ORASE_CONSOLE.filter(x => x.slug !== o.slug);
+const schemaSEO = graf(
+  { '@type': 'Service', serviceType: 'Reparații console', name: `Reparații PS5 și controllere ${o.nume}, prin curier`, url: SITE.domeniu + url, description: o.desc,
+    areaServed: [{ '@type': 'City', name: o.nume }, { '@type': 'AdministrativeArea', name: 'Județul ' + o.judet }],
+    provider: { '@type': 'ElectronicsStore', name: 'Marcus Electronics', telephone: '+40765461357', url: SITE.domeniu + '/' } },
+  breadcrumb([{ name: 'Reparații PS5', url: '/reparatii-ps5-bucuresti/' }, { name: 'Console prin curier', url: '/reparatii-console-prin-curier/' }, { name: o.nume, url }]),
+  { '@type': 'FAQPage', mainEntity: o.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+);
+---
+<Base title={title} description={o.desc} schemaExtra={schemaSEO} image={IMG.ogConsola}>
+<div class="hero"><div class="wrap">
+  <span class="badge">📦 {o.nume} · prin curier, atelier în București</span>
+  <h1>Reparații PS5 și manete {o.nume}</h1>
+  <p class="lead">{o.lead}</p>
+  <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+  <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+</div></div>
+<div class="wrap">
+{o.sectiuni.map(s => <section class="sec">
+  <h2>{s.h}</h2>
+  {s.p.map(p => <p set:html={p} />)}
+  {s.lista && <ul class="checks">{s.lista.map(l => <li>{l}</li>)}</ul>}
+</section>)}
+<section class="sec">
+  <h2>Prețuri</h2>
+  <div class="price-row"><span><a href="/joystick-tmr-ps5/">Manetă DualSense, ambele joystick-uri TMR</a></span><b>150 lei</b></div>
+  <div class="price-row"><span><a href="/reparatie-mufa-hdmi-ps5/">Mufă HDMI PS5</a></span><b>350 – 400 lei</b></div>
+  <div class="price-row"><span><a href="/mentenanta-console-ps4-ps5-xbox/">Mentenanță PS5</a></span><b>200 lei</b></div>
+  <div class="price-row"><span>Transport dus-întors</span><b>îl plătiți curierului</b></div>
+  <p style="margin-top:12px">Pașii și împachetarea sunt explicate la <a href="/reparatii-console-prin-curier/">console prin curier</a>.</p>
+</section>
+<section class="sec">
+  <h2>{o.nume} și județul {o.judet}</h2>
+  <p>{o.zona}</p>
+</section>
+<section class="sec">
+  <h2>❓ Întrebări frecvente</h2>
+  <Faq items={o.faq} />
+</section>
+<Cta titlu={`🎮 Consolă sau manetă defectă ${o.din}?`} text={o.cta} />
+<p style="font-size:14px;color:var(--mut)">Alte orașe: {altele.map((x, i) => <>{i > 0 && ', '}<a href={`/reparatii-ps5-${x.slug}/`}>{x.nume}</a></>)}.</p>
+</div>
+</Base>
