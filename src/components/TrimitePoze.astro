@@ -1,13 +1,13 @@
 ---
 import { SITE } from '../data/site';
-export interface Props { titlu?: string; }
-const { titlu = '📱 Trimiteți-ne poze pe WhatsApp — vă răspundem mult mai repede' } = Astro.props;
+export interface Props { titlu?: string; eticheta?: string; }
+const { titlu = '📱 Trimiteți-ne poze pe WhatsApp — vă răspundem mult mai repede', eticheta = 'O poză cu eticheta din spatele televizorului' } = Astro.props;
 ---
 <div class="wa-box">
   <h2>{titlu}</h2>
   <p class="wa-intro">Ca să vă putem spune din prima ce are aparatul și cât costă reparația, trimiteți-ne pe WhatsApp:</p>
   <ul class="wa-list">
-    <li><strong>O poză cu eticheta din spatele televizorului</strong> — acolo scrie modelul exact, nu doar marca. E cea mai importantă informație: după ea verificăm dacă avem piesa pe stoc.</li>
+    <li><strong>{eticheta}</strong> — acolo scrie modelul exact, nu doar marca. E cea mai importantă informație: după ea verificăm dacă avem piesa pe stoc.</li>
     <li><strong>O poză sau un filmuleț cu ce face aparatul</strong> — cum arată ecranul, cum clipește LED-ul, ce sunet scoate, când apare problema. Un filmuleț de zece secunde ne spune mai mult decât cinci minute de explicații la telefon.</li>
   </ul>
   <p class="wa-rez">Cu astea în față vă răspundem concret: ce e cel mai probabil defect, dacă avem piesa și în ce interval de preț vă încadrați — <strong>înainte</strong> de a stabili o vizită. Fără drumuri inutile, nici pentru dumneavoastră, nici pentru noi.</p>

@@ -1,13 +1,8 @@
 ---
 // Calculator de pret MacBook: defect + model. Preturile vin din data/macbook-preturi.ts.
-import { MACURI } from '../data/macbook';
-import { pret, lei } from '../data/macbook-preturi';
-const date = Object.fromEntries(MACURI.map(m => { const p = pret(m); return [m.cod, { baterie: lei(p.baterie) + ' lei', tastatura: lei(p.tastatura) + ' lei', ecran: lei(p.ecran) + ' lei', placa: 'de la ' + lei(p.placa) + ' lei', slug: m.slug }]; }));
-const grupe = [
-  { n: 'MacBook Air', l: MACURI.filter(m => m.slug.startsWith('air')) },
-  { n: 'MacBook Pro 13"', l: MACURI.filter(m => m.slug.startsWith('pro-13')) },
-  { n: 'MacBook Pro 14", 15" și 16"', l: MACURI.filter(m => m.slug.startsWith('pro') && !m.slug.startsWith('pro-13')) },
-];
+import { MACURI, GRUPE_MAC } from '../data/macbook';
+import { pret, lei, leiSau } from '../data/macbook-preturi';
+const date = Object.fromEntries(MACURI.map(m => { const p = pret(m); return [m.cod, { baterie: leiSau(p.baterie), tastatura: leiSau(p.tastatura), trackpad: leiSau(p.trackpad), lichid: 'de la ' + lei(p.lichid) + ' lei', curatare: lei(p.curatare) + ' lei', ecran: lei(p.ecran) + ' lei', placa: 'de la ' + lei(p.placa) + ' lei', slug: m.slug }]; }));
 const stil = 'display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff';
 ---
 <div id="calc-mac" data-preturi={JSON.stringify(date)} style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px">
@@ -17,12 +12,15 @@ const stil = 'display:block;width:100%;margin-top:6px;padding:12px;border:1px so
         <option value="ecran">Ecran spart, dungi sau pete</option>
         <option value="baterie">Bateria nu mai ține sau s-a umflat</option>
         <option value="tastatura">Taste blocate sau moarte</option>
+        <option value="lichid">Lichid vărsat (curățare placă)</option>
+        <option value="trackpad">Trackpad care nu apasă sau nu răspunde</option>
+        <option value="curatare">Se încinge (curățare + pastă termică)</option>
         <option value="placa">Nu pornește sau nu se încarcă (placă)</option>
       </select>
     </label>
     <label style="font-weight:600">2. Ce model este?
       <select id="cm-model" style={stil}>
-        {grupe.map(g => <optgroup label={g.n}>{g.l.map(m => <option value={m.cod} selected={m.cod === 'A2337'}>{m.cod} — {m.nume}, {m.an}</option>)}</optgroup>)}
+        {GRUPE_MAC.map(g => <optgroup label={g.nume}>{g.lista.map(m => <option value={m.cod} selected={m.cod === 'A2337'}>{m.cod}{m.alt ? ' / ' + m.alt : ''} — {m.nume}, {m.an}</option>)}</optgroup>)}
       </select>
     </label>
   </div>
