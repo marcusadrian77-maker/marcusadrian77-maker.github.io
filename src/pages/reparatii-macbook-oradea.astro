@@ -12,13 +12,13 @@ const desc = "Reparații MacBook pentru Oradea și Bihor, prin curier la atelier
 const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
 const preturi = [
  ['Diagnosticare', 'GRATUITĂ'],
- ['Înlocuire ecran', '800 – 3.000 lei', '/inlocuire-display-macbook/'],
+ ['Înlocuire ecran', '780 – 3.400 lei', '/inlocuire-display-macbook/'],
  ['Înlocuire baterie', '350 – 900 lei', '/inlocuire-baterie-macbook/'],
- ['Înlocuire tastatură', '300 – 700 lei', '/inlocuire-tastatura-macbook/'],
- ['Reparație placă de bază', 'de la 800 lei', '/reparatii-placa-de-baza-macbook/'],
- ['Curățare după lichid', '450 – 600 lei', '/macbook-lichid-varsat/'],
+ ['Înlocuire tastatură', '300 – 1.010 lei', '/inlocuire-tastatura-macbook/'],
+ ['Reparație placă de bază', 'de la 720 lei', '/reparatii-placa-de-baza-macbook/'],
+ ['Curățare după lichid', 'de la 500 lei', '/macbook-lichid-varsat/'],
  ['Reparare port USB-C / MagSafe', '250 – 550 lei'],
- ['Curățare + pastă termică', '150 – 320 lei'],
+ ['Curățare + pastă termică', '180 – 360 lei'],
 ];
 const faq = [
  { q: "Aveți service MacBook în Oradea?", a: "Nu avem punct de lucru în Oradea. Primim MacBook-urile prin curier la atelierul din București, Sector 6, și le trimitem înapoi reparate, cu returul plătit de noi." },
@@ -31,7 +31,7 @@ const schema = graf(
     brand: { '@type': 'Brand', name: 'Apple' },
     areaServed: [{ '@type': 'City', name: 'Oradea' }, { '@type': 'AdministrativeArea', name: 'Județul Bihor' }],
     provider: { '@type': 'ElectronicsStore', name: 'Marcus Electronics', telephone: '+40765461357', url: SITE.domeniu + '/' },
-    offers: { '@type': 'AggregateOffer', priceCurrency: 'RON', lowPrice: 150, highPrice: 3000, offerCount: 7, url: SITE.domeniu + '/preturi-macbook/' } },
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'RON', lowPrice: 180, highPrice: 3400, offerCount: 7, url: SITE.domeniu + '/preturi-macbook/' } },
   breadcrumb([{ name: 'Reparații MacBook', url: '/reparatii-macbook/' }, { name: 'Oradea', url: '/reparatii-macbook-oradea/' }]),
   { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 );
@@ -88,6 +88,6 @@ const schema = graf(
   <Faq items={faq} />
 </section>
 <Cta titlu="🍎 MacBook defect în Oradea?" text="Sunați-ne cu modelul și cu ce face aparatul. Vă spunem prețul orientativ înainte să plătiți vreun curier." />
-<p style="font-size:14px;color:var(--mut)">Vedeți și: <a href="/reparatii-macbook/">reparații MacBook București</a>, <a href="/reparatii-macbook-arad/">reparații MacBook Arad</a>, <a href="/macbook-nu-porneste/">MacBook care nu pornește</a>, <a href="/reparatii-prin-curier/">condițiile pentru curier</a>.</p>
+<p style="font-size:14px;color:var(--mut)">Vedeți și: <a href="/reparatii-macbook/">reparații MacBook București</a>, <a href="/reparatii-macbook-arad/">reparații MacBook Arad</a>, <a href="/macbook-nu-porneste/">MacBook care nu pornește</a>, <a href="/reparatii-macbook-prin-curier/">MacBook prin curier, din alte orașe</a>.</p>
 </div>
 </Base>

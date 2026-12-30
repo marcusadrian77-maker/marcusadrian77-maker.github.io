@@ -3,26 +3,17 @@ import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
 import { IMG } from '../data/images';
 import { SITE } from '../data/site';
-import { MACURI } from '../data/macbook';
-import type { Mac } from '../data/macbook';
+import { GRUPE_MAC, MACURI } from '../data/macbook';
+import CalculatorMac from '../components/CalculatorMac.astro';
 import { pret, lei } from '../data/macbook-preturi';
-const title = 'Prețuri Reparații MacBook pe Model | Air și Pro, 2013–2024';
-const desc = 'Tabel de prețuri pentru 22 de modele MacBook Air și Pro: baterie, tastatură, ecran, placă logică. Piesă și manoperă incluse, diagnosticare gratuită.';
+const title = 'Prețuri Reparații MacBook pe Model | Listă 2013–2026';
+const desc = 'Listă de prețuri pentru 36 de modele MacBook Air, Pro și Neo: ecran, baterie, tastatură, trackpad, placă, lichid. Piesă și manoperă incluse.';
 const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
-const baterie = (m: Mac) => lei(pret(m).baterie);
-const tastatura = (m: Mac) => lei(pret(m).tastatura);
-const ecran = (m: Mac) => lei(pret(m).ecran);
-const placa = (m: Mac) => 'de la ' + lei(pret(m).placa);
-const grupe = [
-  { nume: 'MacBook Air', lista: MACURI.filter(m => m.slug.startsWith('air')) },
-  { nume: 'MacBook Pro 13"', lista: MACURI.filter(m => m.slug.startsWith('pro-13')) },
-  { nume: 'MacBook Pro 14", 15" și 16"', lista: MACURI.filter(m => m.slug.startsWith('pro') && !m.slug.startsWith('pro-13')) },
-];
 const faq = [
  { q: 'Prețurile din tabel sunt finale?', a: 'Sunt prețuri orientative pe model, cu piesă compatibilă și manoperă incluse. La placa logică vedeți prețul de pornire, pentru că un circuit atins de lichid cere mai mult lucru decât o singură componentă defectă. Prețul ferm îl aflați după diagnosticare, care este gratuită, și înainte de orice intervenție.' },
- { q: 'Prețurile includ piesa?', a: 'Da. Toate prețurile din tabel includ piesa și manopera. Singura excepție sunt aparatele primite prin curier, unde există o manoperă minimă de 200 de lei fără piese, iar transportul îl plătiți dumneavoastră.' },
+ { q: 'Prețurile includ piesa?', a: 'Da. Toate prețurile din tabel includ piesa și manopera. Singura excepție sunt aparatele primite prin curier, unde există o manoperă minimă de 200 de lei fără piese, iar trimiterea o plătiți dumneavoastră. Returul după reparație îl plătim noi.' },
  { q: 'De ce costă ecranul mai mult la MacBook Pro 14" și 16"?', a: 'Pentru că panoul în sine e mai scump: diagonală mai mare, iar la modelele din 2021 încoace, iluminare mini-LED. La MacBook, ecranul se schimbă ca ansamblu complet, cu tot cu capac, deci prețul piesei dă aproape tot costul.' },
- { q: 'De ce e placa logică mai scumpă la Apple Silicon?', a: 'La modelele cu M1, M2 și M3, procesorul, memoria și stocarea stau pe aceeași placă, foarte dens. Componentele sunt mai mici, schemele mai greu de găsit, iar lucrarea durează mai mult. La modelele Intel pornim de la 800 de lei; la Apple Silicon, de la 1.000 de lei.' },
+ { q: 'De ce e placa logică mai scumpă la Apple Silicon?', a: 'La modelele cu procesor Apple, de la M1 la M5, procesorul, memoria și stocarea stau pe aceeași placă, foarte dens. Componentele sunt mai mici, schemele mai greu de găsit, iar lucrarea durează mai mult. La modelele Intel pornim de la 720 de lei; la Apple Silicon, de la 1.400 de lei.' },
  { q: 'Modelul meu nu e în tabel. Îl reparați?', a: 'Foarte probabil, da. Tabelul acoperă modelele pe care le vedem cel mai des. Pentru altele, spuneți-ne codul de pe spatele laptopului (începe cu litera A, urmată de patru cifre) și vă dăm un interval de preț la telefon.' },
  { q: 'Cât costă diagnosticarea dacă nu accept reparația?', a: 'Nimic. Diagnosticarea e gratuită indiferent de ce decideți după aceea.' },
 ];
@@ -31,7 +22,7 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
    brand: { '@type': 'Brand', name: 'Apple' },
    areaServed: [{ '@type': 'City', name: 'București' }, { '@type': 'AdministrativeArea', name: 'Județul Ilfov' }],
    provider: { '@type': 'ElectronicsStore', name: 'Marcus Electronics', telephone: '+40765461357', url: SITE.domeniu + '/' },
-   offers: { '@type': 'AggregateOffer', priceCurrency: 'RON', lowPrice: 150, highPrice: 3000, offerCount: 7 } },
+   offers: { '@type': 'AggregateOffer', priceCurrency: 'RON', lowPrice: 180, highPrice: 3400, offerCount: 8 } },
  { '@type': 'BreadcrumbList', itemListElement: [
    { '@type': 'ListItem', position: 1, name: 'Acasă', item: SITE.domeniu + '/' },
    { '@type': 'ListItem', position: 2, name: 'Reparații MacBook', item: SITE.domeniu + '/reparatii-macbook/' },
@@ -41,7 +32,7 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
 ---
 <Base title={title} description={desc} schemaExtra={schemaExtra} image={IMG.ogMacbook}>
 <div class="hero"><div class="wrap">
-  <span class="badge">💰 22 DE MODELE · PIESĂ + MANOPERĂ</span>
+  <span class="badge">💰 {MACURI.length} DE MODELE · PIESĂ + MANOPERĂ</span>
   <h1>Prețuri Reparații MacBook pe Model</h1>
   <p class="lead">Căutați rândul cu modelul dumneavoastră și vedeți din prima la ce să vă așteptați. Toate sumele sunt în lei și includ piesa și manopera. Diagnosticarea este gratuită, iar prețul ferm îl aflați înainte să începem orice lucrare.</p>
   <div class="pills"><span>🔍 Diagnosticare GRATUITĂ</span><span>🛡️ Garanție scrisă 6 luni</span><span>📦 Și prin curier</span></div>
@@ -55,20 +46,22 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
   <p>Întoarceți laptopul. Pe capacul de jos, cu litere mici, scrie „Model A” urmat de patru cifre — de exemplu A2337. Acela e codul după care se comandă piesele și după care e ordonat tabelul de mai jos. Dacă textul s-a șters, îl găsiți și în meniul Apple → Despre acest Mac, după anul și diagonala afișate acolo.</p>
 </section>
 
-{grupe.map(g => (
+<section class="sec">
+  <h2>Calculator: preț în două clicuri</h2>
+  <CalculatorMac />
+</section>
+
+{GRUPE_MAC.map(g => (
 <section class="sec">
   <h2>{g.nume}</h2>
   <div class="tbl-wrap">
   <table class="tb">
-    <thead><tr><th>Model</th><th>Ani</th><th>Baterie</th><th>Tastatură</th><th>Ecran</th><th>Placă logică</th></tr></thead>
+    <thead><tr><th>Model</th><th>Ani</th><th>Ecran</th><th>Baterie</th><th>Tastatură</th><th>Trackpad</th><th>Placă, de la</th><th>Lichid, de la</th><th>Curățare + pastă</th></tr></thead>
     <tbody>
     {g.lista.map(m => <tr>
-      <td><a href={'/reparatii-macbook/' + m.slug + '/'}><strong>{m.cod}</strong></a><br /><span style="font-size:13px;color:var(--mut)">{m.nume}</span></td>
+      <td><a href={'/reparatii-macbook/' + m.slug + '/'}><strong>{m.cod}</strong></a>{m.alt && <span style="font-size:13px"> / {m.alt}</span>}<br /><span style="font-size:13px;color:var(--mut)">{m.nume}</span></td>
       <td style="white-space:nowrap">{m.an}</td>
-      <td style="white-space:nowrap">{baterie(m)}</td>
-      <td style="white-space:nowrap">{tastatura(m)}</td>
-      <td style="white-space:nowrap">{ecran(m)}</td>
-      <td style="white-space:nowrap">{placa(m)}</td>
+      {(['ecran', 'baterie', 'tastatura', 'trackpad', 'placa', 'lichid', 'curatare'] as const).map(k => { const x = pret(m)[k]; return <td style="white-space:nowrap">{x === null ? '–' : lei(x)}</td>; })}
     </tr>)}
     </tbody>
   </table>
@@ -82,10 +75,7 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
   <table class="tb">
     <tbody>
       <tr><td>Diagnosticare</td><td><strong>GRATUITĂ</strong></td></tr>
-      <tr><td>Curățare de praf + pastă termică</td><td><strong>150 – 320 lei</strong></td></tr>
       <tr><td>Reparare port USB-C / MagSafe</td><td><strong>250 – 550 lei</strong></td></tr>
-      <tr><td>Curățare după lichid</td><td><strong>450 – 600 lei</strong></td></tr>
-      <tr><td>Curățare după lichid, cu componente înlocuite</td><td><strong>600 – 900 lei</strong></td></tr>
     </tbody>
   </table>
   </div>
@@ -94,7 +84,7 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
 
 <section class="sec">
   <h2>Cum se citește tabelul</h2>
-  <p><strong>Bateria, tastatura și ecranul</strong> au câte un preț pe model, calculat cu piesă compatibilă, montată și testată. <strong>Placa logică</strong> are preț de pornire: acoperă cazul obișnuit, cu un singur circuit defect. Dacă doriți piesă originală Apple, vă facem ofertă separată.</p>
+  <p>Sumele sunt în lei. O liniuță înseamnă preț la cerere, după ce verificăm dacă piesa se găsește. <strong>Bateria, tastatura, trackpadul și ecranul</strong> au câte un preț pe model, calculat cu piesă compatibilă, montată și testată. <strong>Placa logică și curățarea după lichid</strong> au preț de pornire: acoperă cazul obișnuit, cu un singur circuit defect. Dacă doriți piesă originală Apple, vă facem ofertă separată.</p>
   <p>Trei lucruri pot schimba prețul față de tabel:</p>
   <ul class="checks">
     <li><strong>Generația.</strong> Două laptopuri cu același nume pot avea piese complet diferite. De aceea tabelul e pe cod, nu pe denumire comercială.</li>

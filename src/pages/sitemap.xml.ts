@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { SECTOARE, BRANDURI } from '../data/sectoare';
 import { MACURI } from '../data/macbook';
+import { ORASE_MAC } from '../data/orase-macbook';
 
 const statice = ['', 'despre-noi/', 'servicii/', 'preturi/', 'contact/', 'intrebari-frecvente-faq-2/',
  'reparatii-televizoare/', 'reparatii-laptopuri-bucuresti/', 'reparatii-macbook/', 'reparatii-boxe-active/',
@@ -13,7 +14,7 @@ const statice = ['', 'despre-noi/', 'servicii/', 'preturi/', 'contact/', 'intreb
  'televizor-samsung-nu-porneste/', 'ps5-se-opreste-singur/', 'macbook-ecran-negru/', 'curatare-laptop-praf/',
  'televizor-lg-nu-porneste/', 'televizor-blocat-la-sigla/', 'resoftare-smart-tv/', 'ecran-televizor-spart/', 'televizor-sony-nu-porneste/', 'televizor-philips-nu-porneste/', 'recuperare-netflix-dupa-emmc/', 'laptop-se-incalzeste/',
  'inlocuire-ecran-laptop/', 'inlocuire-baterie-laptop/',
- 'reparatii-monitoare-gaming/', 'reparatii-ps5-bucuresti/', 'reparatii-ps4-bucuresti/', 'reparatii-xbox-bucuresti/', 'ps5-nu-porneste/', 'reparatie-mufa-hdmi-ps5/', 'joystick-tmr-ps5/', 'ghid-folosire-ps5/', 'reparatii-console-prin-curier/', 'reparatii-ps5-cluj-napoca/', 'reparatii-ps5-timisoara/', 'reparatii-ps5-iasi/', 'reparatii-ps5-constanta/', 'reparatii-ps5-brasov/', 'reparatii-ps5-craiova/', 'reparatii-ps5-oradea/', 'reparatii-ps5-targu-mures/', 'reparatii-ps5-galati/', 'reparatii-ps5-sibiu/', 'reparatii-ps5-ploiesti/', 'reparatii-ps5-pitesti/', 'reparatii-ps5-arad/', 'reparatii-ps5-bacau/', 'reparatii-ps5-braila/', 'reparatii-ps5-baia-mare/', 'reparatii-ps5-suceava/', 'reparatii-ps5-ramnicu-valcea/', 'reparatii-ps5-buzau/', 'ps4-nu-da-imagine/', 'ps4-face-zgomot/', 'xbox-nu-porneste/', 'televizorul-nu-porneste/',
+ 'reparatii-monitoare-gaming/', 'reparatii-ps5-bucuresti/', 'reparatii-ps4-bucuresti/', 'reparatii-xbox-bucuresti/', 'ps5-nu-porneste/', 'reparatie-mufa-hdmi-ps5/', 'joystick-tmr-ps5/', 'ghid-folosire-ps5/', 'reparatii-macbook-prin-curier/', 'reparatii-console-prin-curier/', 'reparatii-ps5-cluj-napoca/', 'reparatii-ps5-timisoara/', 'reparatii-ps5-iasi/', 'reparatii-ps5-constanta/', 'reparatii-ps5-brasov/', 'reparatii-ps5-craiova/', 'reparatii-ps5-oradea/', 'reparatii-ps5-targu-mures/', 'reparatii-ps5-galati/', 'reparatii-ps5-sibiu/', 'reparatii-ps5-ploiesti/', 'reparatii-ps5-pitesti/', 'reparatii-ps5-arad/', 'reparatii-ps5-bacau/', 'reparatii-ps5-braila/', 'reparatii-ps5-baia-mare/', 'reparatii-ps5-suceava/', 'reparatii-ps5-ramnicu-valcea/', 'reparatii-ps5-buzau/', 'ps4-nu-da-imagine/', 'ps4-face-zgomot/', 'xbox-nu-porneste/', 'televizorul-nu-porneste/',
  'laptop-nu-porneste/', 'laptop-nu-se-incarca/', 'inlocuire-tastatura-laptop/', 'laptop-lichid-varsat/',
  'reparatii-laptop-sector-1/', 'reparatii-laptop-sector-2/', 'reparatii-laptop-sector-3/', 'reparatii-laptop-sector-4/', 'reparatii-laptop-sector-5/',
  'reparatii-tv-hisense/', 'reparatii-tv-led-bucuresti/',
@@ -36,6 +37,7 @@ export const GET: APIRoute = ({ site }) => {
     ...statice.map(p => base + '/' + p),
     ...SECTOARE.map(s => base + '/reparatii-tv-sector-' + s.nr + '/'),
     ...BRANDURI.map(b => base + '/reparatii-tv-' + b.slug + '/'),
+    ...ORASE_MAC.map(o => base + '/reparatii-macbook-' + o.slug + '/'),
     ...MACURI.map(m => base + '/reparatii-macbook/' + m.slug + '/'),
   ];
   const azi = new Date().toISOString().slice(0, 10);

@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import CalculatorMac from '../components/CalculatorMac.astro';
+import { IMG } from '../data/images';
+import { SITE } from '../data/site';
+import { breadcrumb, graf } from '../data/schema';
+import { ORASE_MAC } from '../data/orase-macbook';
+const title = 'Reparații MacBook prin Curier | Retur Gratuit, Toată Țara';
+const desc = 'Trimiteți MacBook-ul prin curier din orice oraș: diagnosticare gratuită, preț înainte de reparație, retur plătit de noi. Cum îl împachetați și ce faceți cu datele.';
+const orase = [...ORASE_MAC,
+  { slug: 'oradea', nume: 'Oradea', lead: 'Cum lucrăm cu clienții din Bihor, pas cu pas, și ce să nu puneți în colet.' },
+  { slug: 'arad', nume: 'Arad', lead: 'Când merită trimis un MacBook la 550 de kilometri și cine plătește fiecare drum.' }];
+const faq = [
+  { q: 'Cine plătește curierul?', a: 'Trimiterea spre București o plătiți dumneavoastră. După reparație, returul îl plătim noi, oriunde în România. Dacă nu acceptați prețul, returul îl plătiți dumneavoastră.' },
+  { q: 'Există o sumă minimă?', a: 'Da. Pentru aparatele primite prin curier, manopera minimă este de 200 de lei, fără piese. La cele mai multe reparații de MacBook, prețul din listă depășește oricum această sumă.' },
+  { q: 'În cât timp îl primesc înapoi?', a: 'Lucrările obișnuite se fac de regulă în 24–48 de ore de la primire, iar cele de placă în 2–5 zile lucrătoare. Se adaugă drumul coletului. Dacă piesa trebuie comandată, aflați termenul înainte să acceptați.' },
+  { q: 'Ce fac dacă laptopul are bateria umflată?', a: 'Nu îl trimiteți. O baterie umflată nu are voie să călătorească într-un colet obișnuit. Sunați-ne și căutăm o soluție.' },
+  { q: 'Pot trimite doar placa de bază?', a: 'Nu. Fără restul laptopului nu o putem testa. Avem nevoie de aparatul întreg.' },
+];
+const schemaSEO = graf(
+  { '@type': 'Service', serviceType: 'Reparații MacBook', name: 'Reparații MacBook prin curier', url: SITE.domeniu + '/reparatii-macbook-prin-curier/', description: desc,
+    brand: { '@type': 'Brand', name: 'Apple' }, areaServed: { '@type': 'Country', name: 'România' },
+    provider: { '@type': 'ElectronicsStore', name: 'Marcus Electronics', telephone: '+40765461357', url: SITE.domeniu + '/' } },
+  breadcrumb([{ name: 'Reparații MacBook', url: '/reparatii-macbook/' }, { name: 'MacBook prin curier', url: '/reparatii-macbook-prin-curier/' }]),
+  { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+);
+---
+<Base title={title} description={desc} schemaExtra={schemaSEO} image={IMG.ogMacbook}>
+<div class="hero"><div class="wrap">
+  <span class="badge">📦 MACBOOK · DIN TOATĂ ȚARA</span>
+  <h1>Reparații MacBook prin curier, cu retur gratuit</h1>
+  <p class="lead">Dumneavoastră plătiți drumul până la București, noi plătim drumul înapoi, după reparație. Între ele: diagnosticare gratuită și un preț pe care îl acceptați sau nu.</p>
+  <div class="pills"><span>🔍 Diagnosticare gratuită</span><span>📦 Retur gratuit după reparație</span><span>🛡️ Garanție 6 luni</span></div>
+  <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+  <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+</div></div>
+<div class="wrap">
+<section class="sec">
+  <h2>1. Vedeți cât ar costa</h2>
+  <CalculatorMac />
+</section>
+<section class="sec">
+  <h2>2. Sunați-ne sau scrieți pe WhatsApp</h2>
+  <p>Avem nevoie de patru lucruri: codul modelului, ce s-a întâmplat, orașul și dacă aveți date nesalvate pe el. Vă spunem dacă merită trimis și vă dăm adresa.</p>
+</section>
+<section class="sec">
+  <h2>3. Pregătiți datele</h2>
+  <ul class="checks">
+    <li><strong>Dacă pornește, faceți o copie</strong> cu Time Machine sau în iCloud.</li>
+    <li><strong>Nu ștergeți laptopul</strong> și nu-l reinstalați înainte de trimitere. Avem nevoie să vedem defectul așa cum apare la dumneavoastră.</li>
+    <li><strong>Nu scrieți parola pe bilet.</strong> Dacă e necesară pentru un test, vorbim la telefon.</li>
+    <li><strong>Nu accesăm fișierele personale.</strong> Dacă datele sunt motivul reparației, citiți <a href="/recuperare-date-macbook/">recuperare date MacBook</a>.</li>
+  </ul>
+</section>
+<section class="sec">
+  <h2>4. Împachetați-l</h2>
+  <ul class="checks">
+    <li>Opriți-l de tot, nu doar în repaus.</li>
+    <li>Înfășurați-l închis în folie cu bule, cu un strat în plus la colțuri.</li>
+    <li>Puneți-l într-o cutie rigidă, cu umplutură pe toate părțile. Plicul cu bule nu ajunge.</li>
+    <li>Adăugați încărcătorul doar dacă problema ține de încărcare sau de pornire.</li>
+    <li>Fotografiați-l, notați seria și declarați valoarea la curier.</li>
+  </ul>
+</section>
+<section class="sec">
+  <h2>5. Aflați prețul, apoi decideți</h2>
+  <p>După diagnosticare vă sunăm cu defectul și suma. Dacă acceptați, reparăm, testăm și expediem pe cheltuiala noastră. Dacă nu, vi-l trimitem înapoi așa cum a venit și plătiți doar transportul.</p>
+</section>
+<section class="sec">
+  <h2>Orașe din care primim MacBook-uri</h2>
+  <div class="grid g3">
+    {orase.map(o => <div class="card"><h3><a href={`/reparatii-macbook-${o.slug}/`}>{o.nume}</a></h3><p>{o.lead}</p></div>)}
+  </div>
+  <p style="margin-top:14px">Condițiile sunt aceleași și din Ploiești, Galați, Brăila, Târgu Mureș, Bacău, Suceava, Baia Mare, Pitești, Buzău, Râmnicu Vâlcea sau din orice altă localitate în care ajunge curierul. Avem un singur atelier, în București, Sector 6, fără puncte de predare în țară.</p>
+</section>
+<section class="sec">
+  <h2>❓ Întrebări frecvente</h2>
+  <Faq items={faq} />
+</section>
+<Cta titlu="🍎 Trimiteți MacBook-ul la reparat?" text="Sunați înainte cu modelul și defectul. Aflați gratuit dacă merită expediat." />
+<p style="font-size:14px;color:var(--mut)">Vedeți și: <a href="/reparatii-macbook/">reparații MacBook București</a>, <a href="/preturi-macbook/">prețuri pe model</a>, <a href="/reparatii-prin-curier/">alte aparate prin curier</a>.</p>
+</div>
+</Base>

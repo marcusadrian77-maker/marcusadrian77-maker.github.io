@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import CalculatorMac from '../components/CalculatorMac.astro';
+import { IMG } from '../data/images';
+import { SITE } from '../data/site';
+import { breadcrumb, graf } from '../data/schema';
+import { ORASE_MAC } from '../data/orase-macbook';
+export function getStaticPaths() {
+  return ORASE_MAC.map(o => ({ params: { oras: o.slug }, props: { o } }));
+}
+const { o } = Astro.props;
+const url = `/reparatii-macbook-${o.slug}/`;
+const title = `Reparații MacBook ${o.nume} | Curier, Retur Gratuit`;
+const altele = [...ORASE_MAC.filter(x => x.slug !== o.slug), { slug: 'oradea', nume: 'Oradea' }, { slug: 'arad', nume: 'Arad' }];
+const schemaSEO = graf(
+  { '@type': 'Service', serviceType: 'Reparații MacBook', name: `Reparații MacBook ${o.nume}, prin curier`, url: SITE.domeniu + url, description: o.desc,
+    brand: { '@type': 'Brand', name: 'Apple' },
+    areaServed: [{ '@type': 'City', name: o.nume }, { '@type': 'AdministrativeArea', name: 'Județul ' + o.judet }],
+    provider: { '@type': 'ElectronicsStore', name: 'Marcus Electronics', telephone: '+40765461357', url: SITE.domeniu + '/' } },
+  breadcrumb([{ name: 'Reparații MacBook', url: '/reparatii-macbook/' }, { name: 'MacBook prin curier', url: '/reparatii-macbook-prin-curier/' }, { name: o.nume, url }]),
+  { '@type': 'FAQPage', mainEntity: o.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+);
+---
+<Base title={title} description={o.desc} schemaExtra={schemaSEO} image={IMG.ogMacbook}>
+<div class="hero"><div class="wrap">
+  <span class="badge">📦 {o.nume} · prin curier, atelier în București</span>
+  <h1>Reparații MacBook {o.nume}</h1>
+  <p class="lead">{o.lead}</p>
+  <div class="pills"><span>🔍 Diagnosticare gratuită</span><span>📦 Retur gratuit după reparație</span><span>🛡️ Garanție 6 luni</span></div>
+  <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+  <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+</div></div>
+<div class="wrap">
+<section class="sec">
+  <h2>Cât costă la modelul dumneavoastră</h2>
+  <CalculatorMac />
+  <p style="margin-top:12px">Lista completă: <a href="/preturi-macbook/">prețuri MacBook pe model</a>.</p>
+</section>
+{o.sectiuni.map(s => <section class="sec">
+  <h2>{s.h}</h2>
+  {s.p.map(p => <p set:html={p} />)}
+  {s.lista && <ul class="checks">{s.lista.map(l => <li set:html={l} />)}</ul>}
+</section>)}
+<section class="sec">
+  <h2>{o.nume} și județul {o.judet}</h2>
+  <p>{o.zona}</p>
+  <p>Pașii, împachetarea și condițiile sunt la <a href="/reparatii-macbook-prin-curier/">MacBook prin curier</a>.</p>
+</section>
+<section class="sec">
+  <h2>❓ Întrebări frecvente</h2>
+  <Faq items={o.faq} />
+</section>
+<Cta titlu={`🍎 MacBook defect ${o.din}?`} text={o.cta} />
+<p style="font-size:14px;color:var(--mut)">Alte orașe: {altele.map((x, i) => <>{i > 0 && ', '}<a href={`/reparatii-macbook-${x.slug}/`}>{x.nume}</a></>)}.</p>
+</div>
+</Base>

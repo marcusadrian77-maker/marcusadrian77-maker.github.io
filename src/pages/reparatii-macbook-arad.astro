@@ -12,17 +12,17 @@ const desc = "MacBook defect în Arad? Îl trimiteți prin curier la atelierul d
 const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
 const preturi = [
  ['Diagnosticare', 'GRATUITĂ'],
- ['Înlocuire ecran', '800 – 3.000 lei', '/inlocuire-display-macbook/'],
+ ['Înlocuire ecran', '780 – 3.400 lei', '/inlocuire-display-macbook/'],
  ['Înlocuire baterie', '350 – 900 lei', '/inlocuire-baterie-macbook/'],
- ['Înlocuire tastatură', '300 – 700 lei', '/inlocuire-tastatura-macbook/'],
- ['Reparație placă de bază', 'de la 800 lei', '/reparatii-placa-de-baza-macbook/'],
- ['Curățare după lichid', '450 – 600 lei', '/macbook-lichid-varsat/'],
+ ['Înlocuire tastatură', '300 – 1.010 lei', '/inlocuire-tastatura-macbook/'],
+ ['Reparație placă de bază', 'de la 720 lei', '/reparatii-placa-de-baza-macbook/'],
+ ['Curățare după lichid', 'de la 500 lei', '/macbook-lichid-varsat/'],
  ['Reparare port USB-C / MagSafe', '250 – 550 lei'],
- ['Curățare + pastă termică', '150 – 320 lei'],
+ ['Curățare + pastă termică', '180 – 360 lei'],
 ];
 const faq = [
  { q: "Unde repar un MacBook dacă sunt din Arad?", a: "Îl puteți trimite prin curier la atelierul nostru din București, Sector 6. Nu avem sediu în Arad, dar diagnosticarea este gratuită, iar după reparație plătim noi returul." },
- { q: "Cât costă un ecran nou de MacBook?", a: "Între 800 și 3.000 de lei, cu piesă compatibilă și manoperă. Un MacBook Air M1 costă 1.450 de lei, iar un Air M2 de 13 inch, 1.800 de lei. Restul modelelor sunt în calculatorul de pe pagină." },
+ { q: "Cât costă un ecran nou de MacBook?", a: "Între 780 și 3.400 de lei, cu piesă compatibilă și manoperă. La un MacBook Air M1 costă 1.460 de lei, iar la un Air M2 de 13 inch, 1.800 de lei. Restul modelelor sunt în calculatorul de pe pagină." },
  { q: "Ce garanție am la o reparație trimisă prin curier?", a: "Aceeași ca la atelier: 6 luni, scrisă, pentru piesă și manoperă." },
  { q: "Repar MacBook-ul sau cumpăr altul?", a: "Regula simplă: dacă reparația trece de jumătate din valoarea aparatului, gândiți-vă de două ori. Sunați-ne cu modelul și facem calculul împreună, înainte să expediați ceva." },
 ];
@@ -31,7 +31,7 @@ const schema = graf(
     brand: { '@type': 'Brand', name: 'Apple' },
     areaServed: [{ '@type': 'City', name: 'Arad' }, { '@type': 'AdministrativeArea', name: 'Județul Arad' }],
     provider: { '@type': 'ElectronicsStore', name: 'Marcus Electronics', telephone: '+40765461357', url: SITE.domeniu + '/' },
-    offers: { '@type': 'AggregateOffer', priceCurrency: 'RON', lowPrice: 150, highPrice: 3000, offerCount: 7, url: SITE.domeniu + '/preturi-macbook/' } },
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'RON', lowPrice: 180, highPrice: 3400, offerCount: 7, url: SITE.domeniu + '/preturi-macbook/' } },
   breadcrumb([{ name: 'Reparații MacBook', url: '/reparatii-macbook/' }, { name: 'Arad', url: '/reparatii-macbook-arad/' }]),
   { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 );
@@ -53,7 +53,7 @@ const schema = graf(
 </section>
 <section class="sec">
   <h2>Merită trimis la 550 de kilometri?</h2>
-  <p>Depinde de defect, și vă spunem sincer la telefon. Când un MacBook nu mai pornește, varianta oferită des este placa nouă, adică un cost aproape cât un laptop second-hand. Noi căutăm <a href="/reparatii-placa-de-baza-macbook/">componenta defectă de pe placă</a> și o înlocuim la microscop, de la 800 de lei. Diferența acoperă de câteva ori drumul coletului.</p>
+  <p>Depinde de defect, și vă spunem sincer la telefon. Când un MacBook nu mai pornește, varianta oferită des este placa nouă, adică un cost aproape cât un laptop second-hand. Noi căutăm <a href="/reparatii-placa-de-baza-macbook/">componenta defectă de pe placă</a> și o înlocuim la microscop, de la 720 de lei. Diferența acoperă de câteva ori drumul coletului.</p>
   <p>Pentru un MacBook vechi, cu ecranul spart, socoteala poate ieși invers. Verificați prețul în calculatorul de mai sus și comparați-l cu valoarea aparatului. <strong>Atelierul este doar în București</strong>, nu avem sediu sau punct de preluare în Arad.</p>
 </section>
 <section class="sec">
@@ -90,6 +90,6 @@ const schema = graf(
   <Faq items={faq} />
 </section>
 <Cta titlu="🍎 Nu știți dacă merită trimis din Arad?" text="Spuneți-ne codul modelului și defectul. Vă răspundem cinstit, inclusiv când e mai bine să nu reparați." />
-<p style="font-size:14px;color:var(--mut)">Vedeți și: <a href="/reparatii-macbook/">reparații MacBook București</a>, <a href="/reparatii-macbook-oradea/">reparații MacBook Oradea</a>, <a href="/macbook-nu-porneste/">MacBook care nu pornește</a>, <a href="/reparatii-prin-curier/">condițiile pentru curier</a>.</p>
+<p style="font-size:14px;color:var(--mut)">Vedeți și: <a href="/reparatii-macbook/">reparații MacBook București</a>, <a href="/reparatii-macbook-oradea/">reparații MacBook Oradea</a>, <a href="/macbook-nu-porneste/">MacBook care nu pornește</a>, <a href="/reparatii-macbook-prin-curier/">MacBook prin curier, din alte orașe</a>.</p>
 </div>
 </Base>

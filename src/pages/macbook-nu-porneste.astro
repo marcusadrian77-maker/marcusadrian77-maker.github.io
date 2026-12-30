@@ -7,7 +7,7 @@ const title = 'MacBook Nu Pornește: Cauze Reale și Ce Puteți Face';
 const desc = 'MacBook-ul nu pornește și nu dă niciun semn? Ce înseamnă fiecare simptom, ce se repară punctual pe placă și cât costă. ☎ 0765.461.357';
 const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
 const faq = [
- { q: 'MacBook-ul nu dă absolut niciun semn. Mai are rost să-l duc la service?', a: 'Are, și de cele mai multe ori merită. „Niciun semn" înseamnă că o linie de tensiune de pe placă nu mai ajunge la valoarea corectă — cel mai des din cauza unui condensator în scurtcircuit sau a unui controler de alimentare ars. Sunt componente de câțiva lei, care se înlocuiesc la microscop. Ce pare moarte definitivă este, în practică, una dintre cele mai frecvente reparații pe care le facem.' },
+ { q: 'MacBook-ul nu dă absolut niciun semn. Mai are rost să-l duc la service?', a: 'Are, și de cele mai multe ori merită. „Niciun semn" înseamnă că o linie de tensiune de pe placă nu mai ajunge la valoarea corectă — cel mai des din cauza unui condensator în scurtcircuit sau a unui controler de alimentare defect. Sunt componente de câțiva lei, care se înlocuiesc la microscop. Ce pare moarte definitivă este, în practică, una dintre cele mai frecvente reparații pe care le facem.' },
  { q: 'De ce nu își schimbă culoarea încărcătorul MagSafe?', a: 'LED-ul de pe MagSafe este comandat de placa de bază, nu de încărcător. Dacă rămâne stins sau alb permanent, placa nu recunoaște încărcătorul — fie pentru că circuitul de încărcare este întrerupt, fie pentru că o siguranță de pe linia de intrare a cedat. Încărcătorul în sine este rareori vinovat, dar merită testat pe alt Mac dacă aveți ocazia.' },
  { q: 'Cum îmi dau seama dacă e bateria sau placa?', a: 'Scoateți bateria din ecuație: lăsați laptopul în priză 20 de minute și încercați să porniți. Dacă pornește doar în priză, bateria sau circuitul ei de încărcare este problema. Dacă nu pornește nici în priză, nici pe baterie, defectul este pe placă. La modelele recente bateria nu se poate deconecta fără demontare, deci acest test se face la atelier.' },
  { q: 'Am auzit că se rezolvă cu o resetare SMC. E adevărat?', a: 'Uneori da, la modelele Intel, și de aceea merită încercată înainte de orice. Dar dacă laptopul nu reacționează deloc la butonul de pornire, nici SMC-ul nu are ce reseta — resetarea presupune ca placa să fie alimentată corect. La modelele M1–M4 secvența nici nu mai există.' },
@@ -64,7 +64,7 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
   <p>Diagnosticarea corectă nu se face pe simptome, ci pe consum. Placa se alimentează pe o sursă de laborator și se urmărește cât curent trage: zero înseamnă întrerupere, mult înseamnă scurtcircuit. De acolo, defectul se localizează la microscop, cu schema electronică a modelului în față.</p>
   <div class="grid g3">
     <div class="card-soft"><strong>🔴 Condensator în scurt pe linia principală</strong><span>Cea mai comună cauză de „mort complet". Componenta costă nimic; important e să fie găsită exact</span></div>
-    <div class="card-soft"><strong>🔴 Controler de încărcare ars</strong><span>Placa nu recunoaște încărcătorul, LED-ul MagSafe rămâne stins. Frecvent după o priză cu variații de tensiune</span></div>
+    <div class="card-soft"><strong>🔴 Controler de încărcare defect</strong><span>Placa nu recunoaște încărcătorul, LED-ul MagSafe rămâne stins. Frecvent după o priză cu variații de tensiune</span></div>
     <div class="card-soft"><strong>🔴 Siguranță de intrare întreruptă</strong><span>Protecția și-a făcut treaba. Se înlocuiește, dar întâi se află ce a provocat supracurentul</span></div>
     <div class="card-soft"><strong>🔴 Coroziune sub un cip, după lichid</strong><span>Poate apărea la luni după stropirea inițială. Vezi ghidul despre <a href="/macbook-lichid-varsat/">lichid vărsat pe MacBook</a></span></div>
     <div class="card-soft"><strong>🔴 Port USB-C deteriorat mecanic</strong><span>Pinii îndoiți scurtcircuitează liniile de alimentare și blochează pornirea</span></div>
@@ -85,7 +85,7 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
 <section class="sec">
   <h2>Cât costă și cât durează</h2>
   <div class="price-row"><span>Diagnosticare, indiferent de decizie</span><b>GRATUITĂ</b></div>
-  <div class="price-row"><span>Reparație circuit de alimentare / încărcare</span><b>de la 800 lei</b></div>
+  <div class="price-row"><span>Reparație circuit de alimentare / încărcare</span><b>de la 720 lei</b></div>
   <div class="price-row"><span>Înlocuire port USB-C sau MagSafe</span><b>250 – 550 lei</b></div>
   <div class="price-row"><span>Înlocuire baterie</span><b>350 – 900 lei</b></div>
   <p style="margin-top:12px;font-size:14.5px;color:var(--mut)">Reparațiile de placă durează în general 2–5 zile lucrătoare, pentru că se testează apoi ore întregi sub sarcină înainte de predare. Prețul ferm îl aflați după diagnosticare, iar grila completă este pe <a href="/preturi/">pagina de prețuri</a>.</p>

@@ -4,7 +4,7 @@ import { IMG } from '../data/images';
 import Cta from '../components/Cta.astro';
 import { SITE } from '../data/site';
 const title = 'Curățare Laptop de Praf București – Pastă Termică, de la 200 lei';
-const desc = 'Curățare laptop de praf și pastă termică nouă în București, Sector 6: 200 lei cu pastă termică, 300 lei cu metal lichid, MacBook 150–320 lei. Gata de obicei într-o zi.';
+const desc = 'Curățare laptop de praf și pastă termică nouă în București, Sector 6: 200 lei cu pastă termică, 300 lei cu metal lichid, MacBook 180–360 lei. Gata de obicei într-o zi.';
 const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
 const faq = [
  { q: 'Cât de des trebuie curățat laptopul de praf?', a: 'Recomandat: o dată la 12–18 luni pentru utilizare normală și o dată pe an dacă lucrați intens (gaming, randare) sau aveți animale de companie. Pasta termică se înlocuiește de regulă la 1–2 ani.' },
@@ -83,7 +83,7 @@ const schemaExtra = { '@context': 'https://schema.org', '@graph': [
 
 <section class="sec">
   <h2>💰 Cât costă curățarea și cât de des se face</h2>
-  {[['Laptop de birou / multimedia','la 12–18 luni','Curățare + pastă termică CPU/GPU','200 lei'],['Laptop gaming (MSI, ROG, Legion)','la 12 luni','Curățare + pastă sau metal lichid + pad-uri termice','200 lei cu pastă / 300 lei cu metal lichid'],['MacBook Air / Pro','la 12–18 luni','Curățare + pastă termică','150–320 lei']].map(p => <div class="price-row"><span><strong style="color:var(--navy)">{p[0]}</strong> — {p[2]} <span style="color:var(--mut)">({p[1]})</span></span><b>{p[3]}</b></div>)}
+  {[['Laptop de birou / multimedia','la 12–18 luni','Curățare + pastă termică CPU/GPU','200 lei'],['Laptop gaming (MSI, ROG, Legion)','la 12 luni','Curățare + pastă sau metal lichid + pad-uri termice','200 lei cu pastă / 300 lei cu metal lichid'],['MacBook Air / Pro','la 12–18 luni','Curățare + pastă termică','180–360 lei']].map(p => <div class="price-row"><span><strong style="color:var(--navy)">{p[0]}</strong> — {p[2]} <span style="color:var(--mut)">({p[1]})</span></span><b>{p[3]}</b></div>)}
   <p style="margin-top:12px">Diagnosticarea e gratuită, iar prețul exact îl aflați înainte să începem. Dacă laptopul stă pe pat sau pe pături, ori aveți animale în casă, scurtați intervalul.</p>
 </section>
 <section class="sec">
