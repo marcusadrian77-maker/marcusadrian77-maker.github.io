@@ -32,6 +32,8 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [cloudflareRedirects()],
   redirects: {
+    // 30 dec 2026: boxe mici nu se mai repară (manoperă minimă 300 lei)
+    '/reparatii-boxe-portabile-bluetooth/': '/reparatii-boxe-active/',
     // 11 nov 2026: MacBook pe sectoare 1–5 unite cu pagina principala (canibalizare)
     '/mentenanta-ps5/': '/mentenanta-console-ps4-ps5-xbox/',
     '/reparatii-macbook-sector-1/': '/reparatii-macbook/',
