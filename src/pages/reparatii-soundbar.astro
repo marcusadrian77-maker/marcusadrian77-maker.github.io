@@ -23,7 +23,7 @@ const faq = [
  { q: 'Subwooferul nu se mai împerechează cu bara. Se repară?', a: 'De cele mai multe ori, da. Împerecherea se pierde fie pentru că modulul wireless din subwoofer a cedat, fie pentru că memoria barei a pierdut asocierea. În al doilea caz se rezolvă prin reimperechere, fără piese. Verificăm care dintre cele două este, gratuit.' },
  { q: 'Nu se aude nimic pe HDMI ARC, deși cablul e bun. De ce?', a: 'HDMI ARC combină trei lucruri care pot da greș separat: setarea din televizor, funcția CEC și portul propriu-zis al barei. Deseori e doar o setare sau un port ARC obosit de pe televizor, nu soundbarul. De aceea verificăm ansamblul, nu doar aparatul adus.' },
  { q: 'Cât costă o reparație de soundbar?', a: 'Diagnosticarea este gratuită. Reparația amplificatorului intern costă 80–200 lei, înlocuirea unui difuzor 50–150 lei, reparația Bluetooth sau a conectivității 60–150 lei, iar portul de alimentare 50–120 lei. Vă spunem costul exact înainte de a începe.' },
- { q: 'Merită reparat un soundbar ieftin?', a: 'Depinde de defect. Un port de alimentare rupt sau un difuzor ars se rezolvă sub 150 de lei și aparatul mai merge ani. Dacă placa principală e distrusă la un model de buget, vă spunem deschis că nu merită — preferăm asta decât să vă luăm bani pe o lucrare fără sens.' },
+ { q: 'Merită reparat un soundbar ieftin?', a: 'Depinde de defect. Un port de alimentare rupt sau un difuzor defect se rezolvă sub 150 de lei și aparatul mai merge ani. Dacă placa principală e distrusă la un model de buget, vă spunem deschis că nu merită — preferăm asta decât să vă luăm bani pe o lucrare fără sens.' },
  { q: 'Veniți la domiciliu sau trebuie adus în atelier?', a: 'Soundbarul se repară în atelierul din Militari, Sector 6 — are nevoie de bancul de lucru și de aparatura de măsură. Îl puteți aduce personal sau trimite prin curier, din orice localitate din țară.' },
 ];
 const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -89,7 +89,7 @@ const schemaSEO = graf(
 </section>
 <section class="sec">
   <h2>Și Restul Sistemului Audio</h2>
-  <p>Soundbarul este doar o parte din ce reparăm pe partea de sunet. Pentru boxe active PA, monitoare de studio și amplificatoare HiFi mergeți la <a href="/reparatii-boxe-active/">reparații boxe active și amplificatoare</a>, iar pentru boxele portabile JBL, Sony, Marshall sau Bose la <a href="/reparatii-boxe-portabile-bluetooth/">reparații boxe portabile Bluetooth</a>. Dacă problema e la unitatea de bas separată, vedeți și <a href="/reparatii-subwoofer/">reparații subwoofer</a>.</p>
+  <p>Soundbarul este doar o parte din ce reparăm pe partea de sunet. Pentru boxe active PA, monitoare de studio și amplificatoare HiFi mergeți la <a href="/reparatii-boxe-active/">reparații boxe active și amplificatoare</a>. Boxe portabile mici nu reparăm, pentru că lucrarea ar costa cât una nouă. Dacă problema e la unitatea de bas separată, vedeți și <a href="/reparatii-subwoofer/">reparații subwoofer</a>.</p>
   <p>Dacă problema este de fapt la televizor, nu la bară, citiți ghidul despre <a href="/televizor-fara-sunet/">televizorul fără sunet</a> — descrie cum se separă cele două cazuri.</p>
   <p>Nu sunteți din București? Trimiteți aparatul prin <a href="/reparatii-prin-curier/">curier, din orice localitate din țară</a>.</p>
 </section>

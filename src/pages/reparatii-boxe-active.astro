@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Cifre from '../components/Cifre.astro';
 import { IMG } from '../data/images';
 import Cta from '../components/Cta.astro';
+import ReguliAudio from '../components/ReguliAudio.astro';
 import { SITE } from '../data/site';
 const pa = [
  ['Behringer','Eurolive B108D, B110D, B112D, B115D, B208D, B212D, B215D, B315D, B318S-X'],
@@ -53,18 +54,19 @@ const power = [
  ['Crest Audio','CA4, CA6, CA9, CC4000, CC5500, CPX900, CPX1500, Pro 5001, Pro 8001'],
 ];
 import { breadcrumb, graf, serviciu } from '../data/schema';
-const desc = "Reparații boxe active și amplificatoare în București, la nivel de componentă. Peste 30 de ani de experiență, garanție scrisă 6–12 luni, diagnosticare gratuită.";
+const desc = "Reparații boxe active, stații și amplificatoare în București, la nivel de componentă. Manoperă de la 300 lei plus piese, diagnosticare gratuită, garanție scrisă.";
 const schemaSEO = graf(serviciu({ nume: 'Reparații boxe active și amplificatoare', tip: 'Reparații audio', url: '/reparatii-boxe-active/', desc }), breadcrumb([{ name: 'Servicii', url: '/servicii/' }, { name: 'Reparații Boxe Active', url: '/reparatii-boxe-active/' }]));
 ---
-<Base title="Reparații Boxe București – Active, PA, Portabile" description={desc} image={IMG.ogBoxe} schemaExtra={schemaSEO}>
+<Base title="Reparații Boxe București – Active, PA, Stații, Studio" description={desc} image={IMG.ogBoxe} schemaExtra={schemaSEO}>
 <div class="hero"><div class="wrap">
   <h1>Reparații Boxe în București — Active, PA și Monitoare de Studio</h1>
-  <p class="lead">Reparăm boxe active PA, monitoare de studio și amplificatoare audio în București, Sector 6 Militari. 30 ani experiență în audio profesional și HiFi. Diagnostic gratuit, garanție 6–12 luni, reparăm în aceeași zi. Pentru boxe portabile și Bluetooth (JBL, Sony, Bose) vedeți <a href="/reparatii-boxe-portabile-bluetooth/" style="color:inherit;text-decoration:underline">reparații boxe portabile</a>.</p>
+  <p class="lead">Reparăm boxe active PA, stații de sonorizare, monitoare de studio și amplificatoare, în București, Sector 6 Militari. 30 de ani de experiență în electronică, diagnostic gratuit, garanție 6–12 luni. Lucrăm la aparatele care merită: manopera pornește de la 300 de lei, plus piese.</p>
   <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
   <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
 </div></div>
 <Cifre />
 <div class="wrap">
+<ReguliAudio />
 <section class="sec">
   <h2>🔊 Boxe Active PA — Branduri și Modele Reparate</h2>
   <p>Atelierul nostru din Militari este specializat în reparații boxe active de toate dimensiunile. Dacă sunteți din zonă, puteți afla mai multe pe pagina <a href="/reparatii-boxe-active-amplificatoare/">reparații boxe active și amplificatoare Sector 6</a>.</p>
@@ -97,15 +99,15 @@ const schemaSEO = graf(serviciu({ nume: 'Reparații boxe active și amplificatoa
     <div class="card-soft"><strong>🔴 Amplificator nu pornește</strong><span>Sursă SMPS, condensatoare filtraj, fuzibil intern</span></div>
     <div class="card-soft"><strong>🔴 Distorsiune, zumzet 50Hz</strong><span>Condensatoare electrolit uzate, masă defectă</span></div>
     <div class="card-soft"><strong>🔴 Canal mut</strong><span>Tranzistoare finale pe un canal, releu ieșire</span></div>
-    <div class="card-soft"><strong>🔴 Tweeter ars</strong><span>Înlocuire driver compresie sau tweeter silk dome</span></div>
+    <div class="card-soft"><strong>🔴 Tweeter defect</strong><span>Înlocuire driver compresie sau tweeter silk dome</span></div>
     <div class="card-soft"><strong>🔴 Woofer cu voce defectă</strong><span>Înlocuire difuzor</span></div>
     <div class="card-soft"><strong>🔴 DSP blocat / firmware corupt</strong><span>Resetare, reflashare</span></div>
     <div class="card-soft"><strong>🔴 Ventilator zgomotos</strong><span>Curățare sau înlocuire</span></div>
     <div class="card-soft"><strong>🔴 Mufă XLR / jack ruptă</strong><span>Înlocuire conector</span></div>
   </div>
   <p style="margin-top:12px"><strong>Despre difuzoare:</strong> un difuzor defect (woofer, tweeter, driver) îl înlocuim cu unul nou. Nu reparăm difuzoare — nu rebobinăm și nu reconăm.</p>
-  <p style="margin-top:12px">Pagini dedicate: <a href="/reparatii-boxe-jbl/">reparații boxe JBL</a> (EON, PRX, PartyBox, Charge, Flip) și <a href="/reparatii-subwoofer/">reparații subwoofer</a> (PA, studio, home cinema).</p>
-  <p style="margin-top:12px;font-size:14.5px;color:var(--mut)">Diagnosticarea este gratuită — consultați <a href="/preturi/">pagina de prețuri</a> pentru costuri orientative, iar pentru întrebări uzuale vizitați secțiunea de <a href="/intrebari-frecvente-faq-2/">întrebări frecvente</a>. Vezi și <a href="/reparatii-boxe-active-amplificatoare/">pagina extinsă cu toate modelele reparate</a>, iar pentru boxe Bluetooth de buzunar — JBL, Sony, Marshall, Bose — mergeți la <a href="/reparatii-boxe-portabile-bluetooth/">reparații boxe portabile</a>. Pentru barele de sunet de sub televizor și subwooferele lor wireless avem o pagină separată: <a href="/reparatii-soundbar/">reparații soundbar</a>.</p>
+  <p style="margin-top:12px">Pagini dedicate: <a href="/reparatii-boxe-jbl/">reparații boxe JBL</a> (EON, PRX, PartyBox, Boombox) și <a href="/reparatii-subwoofer/">reparații subwoofer</a> (PA, studio, home cinema).</p>
+  <p style="margin-top:12px;font-size:14.5px;color:var(--mut)">Prețurile pentru toate aparatele sunt pe <a href="/preturi/">pagina de prețuri</a>, iar pentru întrebări uzuale vizitați secțiunea de <a href="/intrebari-frecvente-faq-2/">întrebări frecvente</a>. Vezi și <a href="/reparatii-boxe-active-amplificatoare/">pagina extinsă cu toate modelele reparate</a>. Pentru barele de sunet de sub televizor și subwooferele lor wireless avem o pagină separată: <a href="/reparatii-soundbar/">reparații soundbar</a>.</p>
   <p style="font-size:14.5px;color:var(--mut)">Nu sunteți din București? Boxele active, amplificatoarele și soundbar-urile se pot trimite <a href="/reparatii-prin-curier/">prin curier, din orice localitate din țară</a>.</p>
 </section>
 <section class="sec">
