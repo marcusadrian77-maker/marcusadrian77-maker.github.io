@@ -85,9 +85,9 @@ export const OFERTE_MARCUS: [string, number, number, string][] = [
   ['Laptop — înlocuire baterie', 100, 250, 'Baterie nouă, cu calibrare'],
   ['MacBook — înlocuire baterie', 350, 900, 'Cu calibrare și verificarea cicluri'],
   ['MacBook — reparație placă logică', 720, 1800, 'La nivel de componentă, la microscop'],
-  ['Consolă — curățare și pastă termică', 80, 150, 'Inclusă gratuit în orice altă reparație'],
+  ['Consolă — curățare și pastă termică', 100, 200, 'Inclusă gratuit în orice altă reparație'],
   ['Consolă — reparare port HDMI', 100, 250, 'PS4 și Xbox One. La PS5, 350–400 lei'],
-  ['Boxe și amplificatoare — reparație amplificator', 80, 200, 'Cea mai rentabilă categorie de reparații'],
+  ['Boxe active, stații și amplificatoare — manoperă', 300, 0, 'Preț de pornire pentru manoperă. Piesele se adaugă separat'],
 ];
 
 export function ofertaCatalog(domeniu: string) {
@@ -106,7 +106,7 @@ export function ofertaCatalog(domeniu: string) {
       itemOffered: { '@type': 'Service', name: nume, serviceType: 'Reparații electronice' },
       ...(min === 0 && max === 0
         ? { price: '0', priceSpecification: { '@type': 'PriceSpecification', price: '0', priceCurrency: 'RON' } }
-        : { priceSpecification: { '@type': 'PriceSpecification', minPrice: String(min), maxPrice: String(max), priceCurrency: 'RON', valueAddedTaxIncluded: true } }),
+        : { priceSpecification: { '@type': 'PriceSpecification', minPrice: String(min), ...(max ? { maxPrice: String(max) } : {}), priceCurrency: 'RON', valueAddedTaxIncluded: true } }),
     })),
   };
 }
