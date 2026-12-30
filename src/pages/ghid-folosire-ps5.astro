@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { IMG } from '../data/images';
+import { SITE } from '../data/site';
+import { breadcrumb, graf } from '../data/schema';
+const title = "Cum Folosiți Corect PS5 | Ghid și Mentenanță la 12 Luni";
+const desc = "Ghid PS5: unde o puneți, cum o opriți, ce curățați acasă și la ce interval, plus controllerul. De ce recomandăm mentenanță la 12 luni, cu 200 de lei.";
+const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
+const faq = [
+ { q: "La cât timp se face mentenanța la PS5?", a: "Recomandăm o dată la 12 luni. Dacă aveți animale în casă, fumați în cameră sau consola stă într-un spațiu strâmt, veniți mai devreme, când ventilatorul începe să se audă tare în meniu." },
+ { q: "PS5 stă mai bine în picioare sau culcat?", a: "Sony permite ambele poziții, cu suportul potrivit modelului. Dacă aveți loc, noi înclinăm spre orizontal: e mai stabilă, iar majoritatea cazurilor raportate de metal lichid deplasat sunt la console ținute vertical." },
+ { q: "Pot lăsa PS5 în modul repaus peste noapte?", a: "Da, pentru asta e făcut. Important e să nu îi tăiați curentul cât timp e în repaus, când ledul e portocaliu. Dacă plecați câteva zile, opriți-o complet." },
+ { q: "Pierd garanția Sony dacă fac mentenanța la un service?", a: "Se poate, dacă se deschide consola. Cât timp e în garanție, curățați doar exteriorul și orificiile de praf, iar pentru interior întrebați întâi vânzătorul. Mentenanța la noi e potrivită mai ales după ce expiră garanția." },
+ { q: "E normal ca ventilatorul să se audă în jocuri?", a: "Da, turația crește în jocurile grele și în camerele calde. Nu e normal să se audă tare în meniu sau la un film, după ce consola a stat pornită câteva minute." },
+];
+const schemaSEO = graf(
+  { '@type': 'Article', headline: 'Cum folosiți corect PS5: ghid și mentenanță la 12 luni', description: desc, url: canonical, inLanguage: 'ro', datePublished: '2026-12-30',
+    author: { '@type': 'Organization', name: 'Marcus Electronics' }, publisher: { '@type': 'Organization', name: 'Marcus Electronics', url: SITE.domeniu + '/' } },
+  breadcrumb([{ name: 'Reparații PS5', url: '/reparatii-ps5-bucuresti/' }, { name: 'Ghid de folosire PS5', url: '/ghid-folosire-ps5/' }]),
+  { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+);
+---
+<Base title={title} description={desc} schemaExtra={schemaSEO} image={IMG.ogConsola}>
+<div class="hero"><div class="wrap">
+  <span class="badge">📘 GHID PRACTIC</span>
+  <h1>Cum folosiți corect PS5, ca să țină cât mai mult</h1>
+  <p class="lead">Un loc aerisit, o oprire corectă, un aspirator din când în când și o mentenanță la 12 luni. Atât îi trebuie unui PS5, iar aproape totul se face acasă, gratuit.</p>
+  <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+  <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+</div></div>
+<div class="wrap">
+<section class="sec">
+  <h2>Calendarul de întreținere, pe scurt</h2>
+  <div class="tbl-wrap"><table class="tb"><thead><tr><th>Când</th><th>Ce faceți</th><th>Unde</th></tr></thead><tbody>
+    <tr><td><strong>Săptămânal</strong></td><td>Ștergeți praful de pe consolă și din jurul ei, cu o lavetă uscată</td><td>Acasă</td></tr>
+    <tr><td><strong>La 1–2 luni</strong></td><td>Aspirați fantele de aer, cu consola scoasă din priză</td><td>Acasă</td></tr>
+    <tr><td><strong>La 3–4 luni</strong></td><td>Scoateți capacele și aspirați orificiile de colectare a prafului</td><td>Acasă</td></tr>
+    <tr><td><strong>La 12 luni</strong></td><td><a href="/mentenanta-console-ps4-ps5-xbox/">Mentenanță completă</a>: ventilator, radiator, verificarea metalului lichid</td><td>În service, 200 lei</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec">
+  <h2>1. Unde puneți consola</h2>
+  <p>PS5 trage aer rece prin față și îl dă afară, cald, prin spate. Dacă aerul cald nu are pe unde să plece, consola îl trage înapoi și ventilatorul accelerează degeaba.</p>
+  <ul class="checks">
+    <li><strong>Minimum 10 cm liberi</strong> până la perete și pe fiecare parte. Este distanța cerută de Sony.</li>
+    <li><strong>Pe o suprafață tare și plană.</strong> Covorul cu fir lung acoperă fantele și îi dă scame de aspirat.</li>
+    <li><strong>Nu în comoda TV închisă.</strong> Dacă nu aveți alt loc, lăsați ușa deschisă cât timp jucați.</li>
+    <li><strong>Departe de calorifer și de soare.</strong> Consola e făcută pentru o cameră între 5 și 35 °C.</li>
+    <li><strong>Nimic pe ea</strong>: nici jocuri, nici controllere, nici husă de praf cât e pornită.</li>
+  </ul>
+  <h3>În picioare sau culcată?</h3>
+  <p>Ambele poziții sunt permise. În picioare, folosiți suportul potrivit modelului, altfel se răstoarnă ușor. Culcată, sprijiniți-o tot cum arată manualul, fiindcă forma carcasei nu e plată. Dacă o mutați des sau aveți copii mici, orizontal e alegerea mai sigură.</p>
+</section>
+
+<section class="sec">
+  <h2>2. Cum o porniți și cum o opriți</h2>
+  <ul class="checks">
+    <li><strong>Opriți-o din meniu</strong>, nu din prelungitor. Așteptați să se stingă ledul, apoi scoateți cablul.</li>
+    <li><strong>Led portocaliu înseamnă repaus</strong>, nu oprit. Dacă îi tăiați curentul atunci, puteți strica salvări sau o actualizare în curs.</li>
+    <li><strong>Pe furtună, scoateți din priză</strong> și consola, și televizorul. Supratensiunea poate ajunge la PS5 și prin cablul HDMI.</li>
+    <li><strong>Folosiți un prelungitor cu protecție la supratensiune</strong>, nu unul la care sunt deja legate un calorifer electric sau un aspirator.</li>
+    <li><strong>Ați adus-o din frig?</strong> Lăsați-o câteva ore la temperatura camerei înainte să o porniți, ca să se evapore condensul.</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2>3. Cablul HDMI și discurile</h2>
+  <p>Mufa HDMI se rupe aproape mereu din grabă. Introduceți cablul drept, fără să forțați, și scoateți-l ținând de mufă. Înainte să mutați consola, deconectați tot. Dacă imaginea a început să dispară când atingeți cablul, citiți despre <a href="/reparatie-mufa-hdmi-ps5/">reparația mufei HDMI</a> înainte să se rupă de tot.</p>
+  <p>La modelele cu disc, nu mișcați și nu ridicați consola cât timp discul se învârte. Scoateți-l înainte de transport. Un disc murdar se șterge cu o lavetă moale, din centru spre margine, nu în cerc.</p>
+</section>
+
+<section class="sec">
+  <h2>4. Cum curățați PS5 acasă, fără risc</h2>
+  <ol>
+    <li><strong>Opriți complet consola</strong> și scoateți cablul de alimentare. Lăsați-o să se răcească.</li>
+    <li><strong>Aspirați fantele de aer</strong> cu un aspirator de putere mică. Nu lipiți tubul de plastic.</li>
+    <li><strong>Scoateți capacele laterale</strong> și aspirați orificiile în care se strânge praful.</li>
+    <li><strong>Ștergeți carcasa</strong> cu o lavetă uscată din microfibră. Fără spray de geamuri și fără șervețele umede.</li>
+    <li><strong>Puneți capacele la loc</strong> și verificați că nu a rămas niciun cablu în dreptul fantelor.</li>
+  </ol>
+  <div class="note-red"><strong>Aici vă opriți.</strong> Nu desfaceți consola mai departe. Sub radiator e metal lichid, care conduce curentul. Ajuns pe placă, poate face scurtcircuit.</div>
+</section>
+
+<section class="sec">
+  <h2>5. Controllerul DualSense</h2>
+  <ul class="checks">
+    <li><strong>Nu-l țineți pe masă cu stick-urile în jos</strong> și nu-l aruncați în sertar cu cablul înfășurat strâns pe el.</li>
+    <li><strong>Încărcați-l la temperatura camerei</strong>, ideal între 10 și 30 °C, nu pe calorifer și nu în soare.</li>
+    <li><strong>Dacă nu îl folosiți luni întregi</strong>, încărcați-l din când în când. Bateria descărcată complet și uitată așa se strică.</li>
+    <li><strong>Mâinile curate contează.</strong> Firimiturile și grăsimea intră pe lângă stick-uri și butoane.</li>
+  </ul>
+  <p>Dacă personajul se mișcă singur, grija nu mai ajută, pentru că senzorul e deja uzat. Se schimbă cu un <a href="/joystick-tmr-ps5/">joystick TMR</a>, fără uzură prin contact.</p>
+</section>
+
+<section class="sec">
+  <h2>6. Spațiul de stocare și actualizările</h2>
+  <p>Lăsați puțin spațiu liber pe SSD, ca actualizările mari să aibă unde să se despacheteze. Instalați actualizările de sistem când apar și nu opriți consola în timpul lor. Salvările importante merită o copie: în cloud, cu PlayStation Plus, sau, pentru jocurile de PS4, pe un stick USB.</p>
+</section>
+
+<section class="sec">
+  <h2>De ce recomandăm mentenanță la 12 luni</h2>
+  <p>Aspiratorul de acasă ajunge la fante, nu și la radiator. Acolo praful se așază între lamele, strat peste strat, iar consola compensează cu ventilatorul. Pentru că se întâmplă încet, nu observați decât când e deja zgomotoasă sau se <a href="/ps5-se-opreste-singur/">oprește singură</a>.</p>
+  <p>Un an e intervalul la care, după experiența noastră din atelier, merită să ne uităm înăuntru. Nu e o cerință a producătorului, e recomandarea noastră. La o consolă folosită rar, într-o cameră curată, poate aștepta. La una cu pisică în casă sau ținută într-o comodă, nu așteptați anul întreg.</p>
+  <div class="price-row"><span>Mentenanță completă PS5</span><b>200 lei</b></div>
+  <div class="price-row"><span>Mentenanță făcută odată cu altă reparație de consolă</span><b>GRATUITĂ</b></div>
+  <h3>Nu așteptați 12 luni dacă:</h3>
+  <ul class="checks">
+    <li>ventilatorul se aude tare și în meniu;</li>
+    <li>apare mesajul că PS5 e prea fierbinte;</li>
+    <li>consola se stinge în timpul jocului;</li>
+    <li>a căzut sau a fost stropită cu lichid. În cazul ăsta, scoateți-o imediat din priză și nu o mai porniți.</li>
+  </ul>
+</section>
+
+<section class="sec">
+  <h2>❓ Întrebări frecvente</h2>
+  <Faq items={faq} />
+</section>
+<Cta titlu="🎮 A trecut un an de la ultima curățare?" text="Mentenanță completă PS5: 200 de lei, cu garanție 6 luni. Sunați și vă programăm." />
+<p style="font-size:14px;color:var(--mut)">Vedeți și: <a href="/reparatii-ps5-bucuresti/">reparații PS5 București</a>, <a href="/ps5-nu-porneste/">PS5 nu pornește</a>, <a href="/reparatii-prin-curier/">reparații prin curier</a>. Recomandările despre amplasare și curățare exterioară urmează indicațiile publicate de <a href="https://www.playstation.com/en-gb/support/hardware/ps5-console-noise/" rel="noopener">Sony</a>.</p>
+</div>
+</Base>
