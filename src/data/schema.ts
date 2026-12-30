@@ -87,7 +87,7 @@ export const OFERTE_MARCUS: [string, number, number, string][] = [
   ['MacBook — reparație placă logică', 720, 1800, 'La nivel de componentă, la microscop'],
   ['Consolă — curățare și pastă termică', 100, 200, 'Inclusă gratuit în orice altă reparație'],
   ['Consolă — reparare port HDMI', 100, 250, 'PS4 și Xbox One. La PS5, 350–400 lei'],
-  ['Boxe active, stații și amplificatoare — manoperă', 300, 0, 'Preț de pornire pentru manoperă. Piesele se adaugă separat'],
+  ['Audio: boxe active, amplificatoare, soundbar — manoperă', 300, 0, 'Preț de pornire pentru manoperă. Piesele se adaugă separat'],
 ];
 
 export function ofertaCatalog(domeniu: string) {
