@@ -33,10 +33,11 @@ const schemaSEO = graf(
 {o.sectiuni.map(s => <section class="sec">
   <h2>{s.h}</h2>
   {s.p.map(p => <p set:html={p} />)}
-  {s.lista && <ul class="checks">{s.lista.map(l => <li>{l}</li>)}</ul>}
+  {s.lista && <ul class="checks">{s.lista.map(l => <li set:html={l} />)}</ul>}
 </section>)}
 <section class="sec">
   <h2>Prețuri</h2>
+  {o.pret && <div class="price-row"><span>{o.pret[0]}</span><b>{o.pret[1]}</b></div>}
   <div class="price-row"><span><a href="/joystick-tmr-ps5/">Manetă DualSense, ambele joystick-uri TMR</a></span><b>150 lei</b></div>
   <div class="price-row"><span><a href="/reparatie-mufa-hdmi-ps5/">Mufă HDMI PS5</a></span><b>350 – 400 lei</b></div>
   <div class="price-row"><span><a href="/mentenanta-console-ps4-ps5-xbox/">Mentenanță PS5</a></span><b>200 lei</b></div>
