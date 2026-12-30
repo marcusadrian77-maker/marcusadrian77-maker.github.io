@@ -20,6 +20,7 @@ export const NAV_SERVICII = [
   { href: '/reparatii-macbook/', label: 'Reparații MacBook & iMac' },
   { href: '/reparatii-console-gaming-sector-6/', label: 'Reparații Console Gaming' },
   { href: '/reparatii-boxe-active/', label: 'Boxe Active, Stații & Amplificatoare' },
+  { href: '/reparatii-audio-premium/', label: 'Audio Premium: Bose, Harman Kardon' },
   { href: '/reparatii-soundbar/', label: 'Reparații Soundbar' },
   { href: '/reparatii-monitoare-lcd/', label: 'Reparații Monitoare' },
   { href: '/reparatii-cuptoare-cu-microunde/', label: 'Cuptoare cu Microunde' },
