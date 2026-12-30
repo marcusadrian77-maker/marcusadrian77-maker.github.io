@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import Cifre from '../components/Cifre.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
+import ReguliAudio from '../components/ReguliAudio.astro';
 import { IMG } from '../data/images';
 import { SITE } from '../data/site';
 import { breadcrumb, graf, serviciu } from '../data/schema';
 const title = 'Reparații Soundbar București | Service Bare de Sunet TV';
-const desc = 'Reparăm soundbar-uri Samsung, LG, Sony, JBL, Bose, Philips: nu pornește, fără sunet, subwoofer nepereche, HDMI ARC. Diagnostic GRATUIT. ☎ 0765.461.357';
+const desc = 'Reparăm soundbar-uri Samsung, LG, Sony, JBL, Bose, Philips: nu pornește, fără sunet, HDMI ARC. De la 300 lei plus piese, diagnostic gratuit. ☎ 0765.461.357';
 const marci = [
  ['Samsung', 'Seriile HW-Q, HW-S, HW-B, HW-N, HW-T, Q-Symphony, subwoofer wireless'],
  ['LG', 'SN/SP/S(65,75,80,90)Y, SL, SK, Meridian, subwoofer SPK'],
@@ -22,8 +23,8 @@ const marci = [
 const faq = [
  { q: 'Subwooferul nu se mai împerechează cu bara. Se repară?', a: 'De cele mai multe ori, da. Împerecherea se pierde fie pentru că modulul wireless din subwoofer a cedat, fie pentru că memoria barei a pierdut asocierea. În al doilea caz se rezolvă prin reimperechere, fără piese. Verificăm care dintre cele două este, gratuit.' },
  { q: 'Nu se aude nimic pe HDMI ARC, deși cablul e bun. De ce?', a: 'HDMI ARC combină trei lucruri care pot da greș separat: setarea din televizor, funcția CEC și portul propriu-zis al barei. Deseori e doar o setare sau un port ARC obosit de pe televizor, nu soundbarul. De aceea verificăm ansamblul, nu doar aparatul adus.' },
- { q: 'Cât costă o reparație de soundbar?', a: 'Diagnosticarea este gratuită. Reparația amplificatorului intern costă 80–200 lei, înlocuirea unui difuzor 50–150 lei, reparația Bluetooth sau a conectivității 60–150 lei, iar portul de alimentare 50–120 lei. Vă spunem costul exact înainte de a începe.' },
- { q: 'Merită reparat un soundbar ieftin?', a: 'Depinde de defect. Un port de alimentare rupt sau un difuzor defect se rezolvă sub 150 de lei și aparatul mai merge ani. Dacă placa principală e distrusă la un model de buget, vă spunem deschis că nu merită — preferăm asta decât să vă luăm bani pe o lucrare fără sens.' },
+ { q: 'Cât costă o reparație de soundbar?', a: 'Diagnosticarea este gratuită. Manopera pornește de la 300 de lei, iar piesele se adaugă separat. Suma totală o aflați înainte de a începe.' },
+ { q: 'Merită reparat un soundbar ieftin?', a: 'De regulă nu. Manopera pornește de la 300 de lei, plus piese, adică aproape cât un model de buget nou. Merită la barele de gamă medie și înaltă. Spuneți-ne modelul la telefon și aflați înainte să faceți drumul.' },
  { q: 'Veniți la domiciliu sau trebuie adus în atelier?', a: 'Soundbarul se repară în atelierul din Militari, Sector 6 — are nevoie de bancul de lucru și de aparatura de măsură. Îl puteți aduce personal sau trimite prin curier, din orice localitate din țară.' },
 ];
 const faqSchema = { '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -37,7 +38,7 @@ const schemaSEO = graf(
 <div class="hero"><div class="wrap">
   <span class="badge">🔊 SERVICE SOUNDBAR · BARE DE SUNET · SUBWOOFER</span>
   <h1>Reparații Soundbar București</h1>
-  <p class="lead">Reparăm bare de sunet și subwoofere de la toate mărcile, la nivel de componentă: amplificator, difuzoare, alimentare, module wireless și HDMI. Diagnostic gratuit, garanție scrisă 6–12 luni.</p>
+  <p class="lead">Reparăm bare de sunet și subwoofere de la toate mărcile, la nivel de componentă: amplificator, difuzoare, alimentare, module wireless și HDMI. Manopera pornește de la 300 de lei, plus piese. Diagnostic gratuit, garanție scrisă 6–12 luni.</p>
   <div class="pills"><span>🔍 Diagnosticare Gratuită</span><span>🛡️ Garanție 6-12 luni</span><span>📦 Primim și prin curier</span></div>
   <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
   <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
@@ -77,16 +78,7 @@ const schemaSEO = graf(
   </ul>
   <p style="font-size:14.5px;color:var(--mut)">Dacă niciuna nu ajută, aparatul chiar are nevoie de intervenție — iar diagnosticarea la noi rămâne gratuită.</p>
 </section>
-<section class="sec">
-  <h2>Prețuri Orientative</h2>
-  <div class="grid g3">
-    <div class="card-soft"><strong>Reparare amplificator intern</strong><span>80 – 200 lei</span></div>
-    <div class="card-soft"><strong>Înlocuire difuzor</strong><span>50 – 150 lei</span></div>
-    <div class="card-soft"><strong>Reparare Bluetooth / conectivitate</strong><span>60 – 150 lei</span></div>
-    <div class="card-soft"><strong>Reparare port alimentare / baterie</strong><span>50 – 120 lei</span></div>
-  </div>
-  <p style="margin-top:12px;font-size:14.5px;color:var(--mut)">Diagnosticarea este gratuită și nu vă obligă la nimic. Grila completă, pe toate tipurile de aparate, este pe <a href="/preturi/">pagina de prețuri</a>.</p>
-</section>
+<ReguliAudio aparat="soundbar" />
 <section class="sec">
   <h2>Și Restul Sistemului Audio</h2>
   <p>Soundbarul este doar o parte din ce reparăm pe partea de sunet. Pentru boxe active PA, monitoare de studio și amplificatoare HiFi mergeți la <a href="/reparatii-boxe-active/">reparații boxe active și amplificatoare</a>. Boxe portabile mici nu reparăm, pentru că lucrarea ar costa cât una nouă. Dacă problema e la unitatea de bas separată, vedeți și <a href="/reparatii-subwoofer/">reparații subwoofer</a>.</p>
